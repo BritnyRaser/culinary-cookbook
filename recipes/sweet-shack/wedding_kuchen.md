@@ -4,7 +4,7 @@ Tags: Sweet Shack, Homemade
 Servings: 15
 ---
 
-For the Crust, mix together:
+For the Crust Dough, mix together:
 - @Eggs{2}
 - @Vanilla{0.5 teaspoon}
 - @Sugar{1 cup}
@@ -12,28 +12,28 @@ For the Crust, mix together:
 - @Cream{0.5 cup}
 - @Milk{0.5 cup}
 - @Baking Powder{3 teaspoons}
-- @Flour{4 cus}
+- @Flour{4 cups}
 
-Set Crust Dough aside for ~{1 hour}.
+Set the Crust Dough aside to rest for ~{1 hour}.
 
-For  the Custard topping, add ingredients to a #medium pot{}:
-- well beaten @Eggs{2}
+For the Custard Topping, add the following to a #medium pot{}:
+- well-beaten @Eggs{2}
 - @Cream{2 cups}
 - @Sugar{1.5 cups}
 - @Vanilla{1 tablespoon}
 
-Bring the Toppings to a gentle boil & cook slightly for ~{10 minutes}til thick.
+Bring the Custard Topping mixture to a gentle boil over medium-low heat, stirring constantly. Continue cooking for about ~{10 minutes}, until thickened.
 
 Set the topping aside to cool.
 
-Grease the #baking sheet{} or use #parchment paper{} on the baking sheet.
+Grease a #baking sheet{} or line it with #parchment paper{}. The parchment does not need to be greased.
 
-Set the oven to 350°.
+Preheat the oven to 350°F.
 
-Shape into about 15 circular thin flat pie.  
+Shape the Crust Dough into about 15 thin, flat rounds and place them on the prepared baking sheet.
 
-Pour about 1/4 cup of the Custard topping onto each pie.
+Spoon about 1/4 cup of the Custard Topping onto each round.
 
-Top each with sprinkling of @Cinnamon and @Sugar.
+Sprinkle each round with @Cinnamon, @Sugar, & @Raisins.
 
-Bake for ~{13 minutes} until crust turns brown.
+Bake for ~{13 minutes}, until the crusts are golden brown.

@@ -1,4 +1,4 @@
-{{ $toggleCategoryRoots := .Site.Data.toggle_categories | default (slice) }}
+{{ $toggleCategoryRoots := hugo.Data.toggle_categories | default (slice) }}
 {{ $hasRecipeCategories := false }}
 {{ $hasToggleCategories := false }}
 {{ range .Site.Taxonomies.categories }}

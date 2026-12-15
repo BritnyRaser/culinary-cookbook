@@ -19,6 +19,10 @@ Use an iterative, evidence-minded approach:
 
 - Preserve the dish's identity and strengths. Focus first on clarity,
   consistency, and reliability; make only balanced, useful changes.
+- Preserve intentional capitalization of named recipe components, such as
+  "Crust Dough" or "Custard Topping". Reuse those names with the same
+  capitalization in headings and later steps; do not lowercase them as a
+  stylistic edit.
 - Check ingredient amounts and ratios, seasoning balance, ingredient
   preparation, step order, equipment, heat, timing, yield, and expected
   texture. Consider whether instructions give a cook enough information to

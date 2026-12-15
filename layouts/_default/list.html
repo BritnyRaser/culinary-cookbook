@@ -1579,7 +1579,7 @@
             {{ $slugUnderscore := replace $slug "-" "_" }}
             {{ $recipeTags := "" }}
             {{ $recipeKey := .File.TranslationBaseName }}
-            {{ $recipeData := index $.Site.Data.recipes $recipeKey }}
+            {{ $recipeData := index hugo.Data.recipes $recipeKey }}
             {{ with $recipeData.metadata.map.tags }}{{ $recipeTags = . }}{{ else }}{{ with $recipeData.metadata.map.Tags }}{{ $recipeTags = . }}{{ end }}{{ end }}
             {{ $recipeCategories := slice }}
             {{ range .Params.categories }}

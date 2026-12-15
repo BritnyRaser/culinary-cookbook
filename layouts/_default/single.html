@@ -52,7 +52,7 @@ step-by-step cooking directions.-->
   </header>
 
   {{ $recipeKey := .File.TranslationBaseName }}
-  {{ $recipe := index .Site.Data.recipes $recipeKey }}
+  {{ $recipe := index hugo.Data.recipes $recipeKey }}
   {{ $recipeTitle := .Title }}
   {{ $slug := lower $recipeTitle | urlize }}
   {{ $slugUnderscore := replace $slug "-" "_" }}

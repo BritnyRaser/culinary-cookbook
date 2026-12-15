@@ -4,20 +4,20 @@ Servings: 10
 Tags: Italian
 ---
 
-Separate the @Egg{5} Yolks from the Egg Whites & place the Egg Whites in the #Kitchen Aid bowl{} & Egg Yolks into a separate #flat container{1}.
+Separate @Eggs{5}, placing the whites in the #Kitchen Aid bowl{} and the yolks in a #flat container{}.
 
-Add @Sugar{1 Tablespoon} to the bowl with the Egg Whites & beat on high until stiff peaks form about ~{3-4 minutes}. Set aside in another #bowl{1}.
+Beat the whites with @Sugar{1 tablespoon} on high until stiff peaks form, about ~{3-4 minutes}. Transfer them to a clean #bowl{} and set aside.
 
-Pour the @Sugar{1/4 cup} into the bowl with the Egg Yolks & beat them on high unti the mixture is pale yellow & thickened about ~{5 minutes}.
+In the mixer bowl, beat the yolks with @Sugar{1/4 cup} on high until pale yellow and thickened, about ~{5 minutes}.
 
-Mix the @Mascarpone Cheese{1 lb} into the egg yolk mixture until smooth & creamy about ~{2 minutes}.
+Mix @Mascarpone Cheese{1 lb} into the yolk mixture until smooth and creamy, about ~{2 minutes}.
 
-Fold the egg whites into the mascarpone mixture until well combined, being careful not to deflate the egg whites.
+Gently fold the whipped whites into the mascarpone mixture until no large white streaks remain.
 
-Rinse out the flat container & mix in the @Espresso Powder{1/2 cup}, room temp @Water{2 cup}, & @Marsala Wine{1 cup}
+Wash and dry the flat container used for the yolks. Stir together @Espresso Powder{1/2 cup}, room-temperature @Water{2 cups}, and @Marsala Wine{1 cup} in it.
 
-Dunk the @Ladyfinger Cookies{1 package} into the espresso mixture for ~{1-2 seconds} & place them in a #rectangulardish{}. Spread half of the mascarpone mixture over the ladyfingers & smooth it out with a #spatula{}. Repeat the process with the remaining ladyfingers & mascarpone mixture.
+Briefly dip the @Ladyfinger Cookies{1 package} one at a time in the espresso mixture for ~{1-2 seconds}, then arrange them in a #rectangular dish{}. Spread half of the mascarpone mixture over the ladyfingers and smooth it with a #spatula{}. Repeat with the remaining ladyfingers and mascarpone mixture.
 
-Refrigerate the tiramisu for at least ~{4 hours} or overnight to allow the flavors to meld together.
+Refrigerate for at least ~{4 hours} or overnight to let the tiramisu set and the flavors meld.
 
-Dust the top of the tiramisu with @Cocoa Powder{1/4 cup} before serving.
+Dust the top with @Cocoa Powder{1/4 cup} before serving.

@@ -1,6 +1,7 @@
 ---
 Title: Mama's Soup
 Tags: Beef, Poultry, Chicken, Homemade
+Note(s): Passed down through the Lehman family from Mother Lora Lehman.
 ---
 
 Place @Beef Roast{1.5 lbs} or @Chicken Breasts{4}, @Beef Cubes{3} or @Chicken Cubes{3}, @Bay Leaf{1}, @All Spice{3 whole}, @Salt, @Black Pepper{}, & @Garlic{2 teaspoons} in an #Instant Pot{}.

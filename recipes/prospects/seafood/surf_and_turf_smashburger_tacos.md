@@ -1,7 +1,7 @@
 ---
 Title: Surf & Turf Smashburger Tacos
 Servings: 4 People
-Tags: American, Beef, Grilled
+Tags: Nom Nom Central, American, Beef, Grilled
 Link: https://overthefirecooking.com/surf-&-turf-smashburger-tacos/#wprm-recipe-container-23326
 ---
 

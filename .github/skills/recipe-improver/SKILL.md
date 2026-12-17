@@ -75,6 +75,14 @@ from feedback.
      can identify them.
    - Retain or add the source `Link` only when it accurately points to the
      recipe's source. Do not add links that were not provided or verified.
+   - Use `Note(s):` consistently for notes.
+   - Keep historical context and factual background in the `---` metadata block.
+     This includes origin, family history, naming history, provenance, and
+     other verified facts. Do not add cooking substitutions or technique tips
+     to frontmatter notes.
+   - Keep cooking-related guidance after the instructions. This includes
+     substitutions, preparation tips, storage, reheating, doneness, timing,
+     equipment alternatives, troubleshooting, and clearly labeled adaptations.
 5. Verify the target file's metadata and recipe markers by inspecting that
    file only. Do not run `build_recipes.py`, Hugo, or another command that
    writes generated files or changes other paths. Confirm that the diff

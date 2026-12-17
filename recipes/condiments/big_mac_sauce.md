@@ -13,4 +13,4 @@ Mix together:
 - @Garlic Powder{5g}
 - @Onion Powder{5g}
 
-Note: May need to blend
+Note(s): May need to blend

@@ -3,7 +3,6 @@ Title: Neopolitan Pizza Dough
 Servings: 4 pizza doughs
 Tags: Italian
 Link: https://mypizzacorner.com/pizza-recipes/authentic-neapolitan-pizza-recipe-how-to-make-the-perfect-neapolitan-pizza/
-Notes: Use high protein 12-14% Flour, if use 00 flour then 640g with 360g Water
 ---
 
 Mix @Flour{620g}, @Water{380g}, @Salt{14g}, @Dry Yeast{0.5g} into a shaggy mass in a #large bowl{}, starting by adding the water first. You can do this by hand or use a #wooden spoon{}. 
@@ -23,3 +22,5 @@ Divide the dough into 4 equal parts (250g each) using some #kitchen scales{} & a
 Place each dough ball into a #small bowl{} (or a proofing box) & cover. Alternatively, use a large tupperware container with a lid, or two smaller ones. 
 
 Leave the dough balls to proof again for about 4-6 hours.
+
+Note(s): Use high protein 12-14% Flour; if using 00 flour, use 640g flour with 360g water.

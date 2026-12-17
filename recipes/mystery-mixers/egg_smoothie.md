@@ -9,4 +9,4 @@ Add @Soft-Boiled Eggs{5}, @Half & Half{4 oz}, @Sweetener{2 1/2 tablespoon}, @Van
 
 Taste & adjust optional sweetener as needed. 
 
-Note: If your eggs are medium or hard-boiled, add another splash or two of liquid & thin the smoothie to your liking. Use splash Apple Cider Vinegar while boiling the eggs to help with the sulfur smell.
+Note(s): If your eggs are medium or hard-boiled, add another splash or two of liquid & thin the smoothie to your liking. Use splash Apple Cider Vinegar while boiling the eggs to help with the sulfur smell.

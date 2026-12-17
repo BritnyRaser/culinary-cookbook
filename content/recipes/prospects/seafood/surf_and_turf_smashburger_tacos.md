@@ -1,5 +1,5 @@
 ---
-title: "Surf and Turf Smashburger Tacos"
+title: "Surf & Turf Smashburger Tacos"
 categories:
   - "Prospects / Seafood"
 ---

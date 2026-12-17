@@ -1,6 +1,7 @@
 ---
 Title: Fruity Pebbles Rice Krispy Treats
 Tags: Homemade
+Note(s): Passed down through the Fuehrer family from Lora Lehman.
 ---
 
 Take a #9 x 13 inch pan{} & grease it with @butter. 

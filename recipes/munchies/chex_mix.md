@@ -2,6 +2,7 @@
 Title: Chex Mix
 Servings: 10 servings
 Tags: Homemade
+Note(s): A traditional Fuehrer family recipe, refined with Stacy Raser-Lehman’s variation.
 ---
 
 Oven set at 250

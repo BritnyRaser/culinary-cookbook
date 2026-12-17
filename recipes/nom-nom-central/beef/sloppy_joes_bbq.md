@@ -1,6 +1,7 @@
 ---
 Title: Sloppy Joes BBQ
 Tags: American, Homemade
+Note(s): Passed down through the Fuehrer family from Mother Lora Lehman.
 ---
 
 Brown @Ground Beef{1 lb} in a #skillet until fully cooked.

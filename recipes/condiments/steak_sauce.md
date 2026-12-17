@@ -15,4 +15,4 @@ Mix together:
 - @Garlic Salt{2g}
 - @Crushed Red Pepper{2}
 
-Note: May need to blend
+Note(s): May need to blend

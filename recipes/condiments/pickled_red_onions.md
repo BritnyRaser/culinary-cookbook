@@ -13,5 +13,5 @@ In a measuring cup, combine @apple cider vinegar{0.5 cup}, @salt{1 1/2 teaspoons
 
 After an hour, cover & store in the fridge for up to 3 weeks.
 
--- Note:
+-- Note(s):
 -- If they look mushy or cloudy, or have a bad odor, toss them out

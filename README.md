@@ -64,6 +64,7 @@ Title: Lemon Herb Chicken
 Servings: 4
 Tags: Dinner, Poultry
 Link: https://example.com/lemon-herb-chicken
+Note(s): This recipe originated in the family cookbook in 1998.
 ---
 
 Preheat oven to 400°F.
@@ -71,7 +72,7 @@ Preheat oven to 400°F.
 Season @Chicken{4 breasts} with @Salt and @Pepper, then cook in a #skillet{}.
 Bake for ~{20 minutes}, or until cooked through.
 
-Notes: Alternatively, cook in an air fryer for ~{18 minutes}.
+Note(s): Alternatively, cook in an air fryer for ~{18 minutes}.
 ```
 
 - **Tags** are comma-separated descriptors such as meal type, cuisine, or
@@ -81,11 +82,15 @@ Notes: Alternatively, cook in an air fryer for ~{18 minutes}.
   determine the recipe's category.
 - **Link** is the source URL. It appears as a Source link on the recipe page,
   making it easy to revisit and credit the original recipe.
-- **Notes** hold useful extra context outside the numbered instructions, such
-  as substitutions or preparation tips. Put `Notes:` after the instructions;
-  the note text can continue on following lines. Notes appear separately from
-  the steps. A short note can also be added as `Note: Your note here` in the
-  metadata.
+- **Note(s)** notes are classified by location:
+  - Put historical context or factual background in the frontmatter as
+    `Note(s): Your historical note or fact`. Examples include origin, family
+    history, naming history, or useful factual context.
+  - Put cooking-related guidance after the instructions as `Note(s):`.
+    This includes substitutions, preparation tips, storage, reheating,
+    doneness, timing, equipment alternatives, and troubleshooting.
+  - Do not put cooking instructions or substitutions in frontmatter notes.
+    Do not put historical or biographical context after the instructions.
 - Mark ingredients with `@Name{amount}`, cookware with `#Name{}`, and timers
   with `~{duration}`. Amounts are optional. Empty lines separate numbered
   steps, and consecutive `- ` lines render as bullets within a step.

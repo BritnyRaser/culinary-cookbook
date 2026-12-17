@@ -1,6 +1,7 @@
 ---
 Title: Cheese Ravioli
 Tags: Homemade, Italian
+Note(s): A family creation by Lora Lehman & Stacy Raser-Lehman
 ---
 
 To make the noodles, mix @Eggs{3}, @Flour{2 cups}, & @Salt.

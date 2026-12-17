@@ -28,7 +28,7 @@ Layer the dish starting from the bottom with:
 Chill for ~{2 hours}.
 
 
-Notes: 
+Note(s): 
 1. You want bananas that are all yellow with minimal brown spots. If they are too ripe, they will be mushy & not hold up well in the pudding.
 2. You can whip Heavy Whipping Cream{1 cup} instead of using Cool Whip if you prefer a more natural option. Just make sure to whip it until stiff peaks form before folding it into the pudding mixture.
 3. I prefer Cheesecake pudding but traditional Vanilla pudding or Banana pudding will work as well. You can also use a combination for a unique flavor.

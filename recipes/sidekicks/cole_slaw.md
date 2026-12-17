@@ -1,6 +1,7 @@
 --- 
 Title: Cole Slaw
 Tag: Homemade, German
+Note(s): Passed down through the Raser family from Grandma Helen Raser.
 ---
 
 Shred @Green Cabbage{1} & a small @Onion{1} thinly in a #large bowl{}.

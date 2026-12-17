@@ -39,6 +39,14 @@ folder.
      subfolder, and let the user choose to put it directly in `Prospects`.
      The folder determines the recipe category; it is separate from the
      metadata `Tags`.
+   - For every recipe placed under `Prospects`, also ask which non-Prospects
+     cookbook folder it should be tagged for if approved (for example,
+     `Nom Nom Central`, `Munchies`, or `Sidekicks`). Offer the relevant
+     existing destination folders and allow the user to name another folder.
+     Include the selected destination folder as a tag. The only other tag
+     should be the cuisine type when known. Do not add meal, ingredient,
+     dietary, or other descriptive tags, and do not infer the destination
+     folder from the Prospects subfolder.
 4. Before writing, check that the destination is inside the chosen recipe
    root and that the filename does not already exist under either
    `recipes/` or `recipes_toggle/`. Use a unique filename derived from the
@@ -58,13 +66,22 @@ when known. Include `Link` for a source URL. Do not add unknown metadata.
 Format recipe content as follows:
 
 - Mark ingredients as `@Ingredient{amount}` (the amount may be omitted only
-  when the source provides no amount).
+  when the source provides no amount). Put only the quantity in `{}` and place
+  preparation descriptions before the ingredient marker for concise phrasing.
+  Capitalize every word in the ingredient name, for example
+  `finely chopped @Red Onion{1 medium}`.
 - Mark cookware as `#cookware{}`.
 - Mark durations as `~{duration}`.
 - Separate instruction steps with a blank line.
 - Use consecutive `- ` lines for ingredient or instruction lists within a step.
-- Use `Notes:` after the instructions for useful source notes or clearly
-  labeled adaptations.
+- Use `Note(s):` consistently for notes.
+- Put historical context or factual background in the frontmatter metadata:
+  origin, family history, naming history, provenance, or other facts.
+- Put cooking-related guidance after the instructions: substitutions,
+  preparation tips, storage, reheating, doneness, timing, equipment
+  alternatives, troubleshooting, or clearly labeled cooking adaptations.
+- Do not place cooking guidance in frontmatter notes or historical facts
+  after the instructions.
 - Do not add a separate ingredient list unless it is part of an instruction
   step; the cookbook parser derives ingredients from `@` markers in the steps.
 

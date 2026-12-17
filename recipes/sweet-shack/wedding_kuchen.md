@@ -1,7 +1,8 @@
 ---
 Title: Wedding Kuchen
-Tags: Sweet Shack, Homemade
+Tags: Homemade
 Servings: 15
+Note(s): Kuchen is a tradition that dates all the way back tp pre-emigration from parts of Russia/Germany for the original homesteaders in the Dakotas. At the time kuchen was primary made for weddings because the ingredients were expensive to buy in places like the Black Sea where they lived before. South Dakota even named kuchen its official state dessert. Traditional Wedding Kuchen does not include raisins. Passed down through the Raser family from Grandma Helen Raser. 
 ---
 
 For the Crust Dough, mix together:

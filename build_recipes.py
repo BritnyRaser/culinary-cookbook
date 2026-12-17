@@ -267,7 +267,11 @@ def parse_recipe(contents: str, source: Path) -> dict[str, Any]:
 
     for line_number, raw_line in enumerate(lines[body_start:], body_start + 1):
         stripped = raw_line.strip()
-        note_match = re.match(r"^Notes:\s*(.*)$", stripped, flags=re.IGNORECASE)
+        note_match = re.match(
+            r"^(?:--?\s*)?(?:Notes?|Note\(s\)):\s*(.*)$",
+            stripped,
+            flags=re.IGNORECASE,
+        )
         if note_match:
             flush_step()
             in_notes = True
@@ -276,7 +280,13 @@ def parse_recipe(contents: str, source: Path) -> dict[str, Any]:
             continue
         if in_notes:
             if stripped:
-                note_lines.append(re.sub(r"^\d+\.\s*", "", stripped))
+                note_lines.append(
+                    re.sub(
+                        r"^(?:\d+\.\s*|--?\s*|\*\s*|\-\s*)",
+                        "",
+                        stripped,
+                    )
+                )
             continue
         if not stripped:
             flush_step()
@@ -284,10 +294,16 @@ def parse_recipe(contents: str, source: Path) -> dict[str, Any]:
             step_lines.append((line_number, raw_line))
     flush_step()
 
-    if note_lines:
-        metadata.setdefault("Note", " ".join(note_lines))
-    if "Notes" in metadata:
-        metadata.setdefault("Note", metadata.pop("Notes"))
+    frontmatter_notes: list[str] = []
+    for key in list(metadata):
+        if re.fullmatch(r"(?:Notes?|Note\(s\))", key, flags=re.IGNORECASE):
+            if metadata[key]:
+                frontmatter_notes.append(metadata[key])
+            del metadata[key]
+
+    note_parts = frontmatter_notes + note_lines
+    if note_parts:
+        metadata["Note"] = " ".join(note_parts)
 
     for number, step in enumerate(steps, start=1):
         step["value"]["number"] = number

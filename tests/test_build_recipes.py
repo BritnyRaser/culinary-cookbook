@@ -43,6 +43,28 @@ Notes: Serve warm.
             ["paragraph", "bullet_list"],
         )
 
+    def test_parses_note_s_labels_in_frontmatter_and_at_bottom(self):
+        recipe = parse_recipe(
+            """---
+Title: Demo
+Note(s): Passed down through the family.
+---
+
+Mix @Flour{2 cups} and @Water{1 cup}.
+
+Note(s):
+- Stir gently.
+- Rest for ~{10 minutes}.
+""",
+            Path("demo.md"),
+        )
+
+        self.assertEqual(
+            recipe["metadata"]["map"]["Note"],
+            "Passed down through the family. Stir gently. Rest for ~{10 minutes}.",
+        )
+        self.assertEqual(len(recipe["sections"][0]["content"]), 1)
+
     def test_blank_lines_separate_steps_and_dashes_render_as_bullets(self):
         recipe = parse_recipe(
             """---

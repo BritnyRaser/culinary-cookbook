@@ -1,7 +1,7 @@
 ---
 Title: Cranberria Slush
 Tags: Homemade
-Note: Originally made with Du Bouchett Cranberria liqueur but it's no longer being made.
+Note(s): Originally made with Du Bouchett Cranberria liqueur but it's no longer being made. Passed down through the Fuehrer family from Lora Lehman.
 ---
 
 Bring @Water{10 cups} to a boil in a #large pot{}.

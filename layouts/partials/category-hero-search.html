@@ -1,0 +1,20 @@
+{{ $title := .title }}
+{{ $count := .count }}
+{{ if gt $count 0 }}
+  <form id="category-search-form" class="home-search category-hero-search" role="search" aria-label="Search {{ $title }} recipes or tags">
+    <label class="visually-hidden" for="recipe-search">Search {{ $title }} recipes or tags</label>
+    <div class="home-search-field">
+      <svg aria-hidden="true" viewBox="0 0 24 24" focusable="false">
+        <circle cx="10.8" cy="10.8" r="6.8"></circle>
+        <path d="m16 16 4.5 4.5"></path>
+      </svg>
+      <input id="recipe-search" type="search" placeholder="Search {{ $title }} recipes or tags" />
+      <button type="submit" class="home-search-submit" aria-label="Search {{ $title }} recipes">
+        <svg aria-hidden="true" viewBox="0 0 24 24" focusable="false">
+          <path d="M5 12h13"></path>
+          <path d="m13 6 6 6-6 6"></path>
+        </svg>
+      </button>
+    </div>
+  </form>
+{{ end }}

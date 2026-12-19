@@ -107,6 +107,7 @@ Note(s): Alternatively, cook in an air fryer for ~{18 minutes}.
 - Mark ingredients with `@Name{amount}`, cookware with `#Name{}`, and timers
   with `~{duration}`. Amounts are optional. Empty lines separate numbered
   steps, and consecutive `- ` lines render as bullets within a step.
+- Recipe pages alphabetize the Ingredients sidebar by ingredient name.
 - On Windows, press **Windows key + . (period)** to open the symbols panel.
   Select **Symbols** to insert the degree symbol (`°`) in temperatures such as
   `425°F`.

@@ -1,17 +1,22 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 
 
 <html lang="en">
-<head><script src="/culinary-cookbook/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=culinary-cookbook/livereload" data-no-instant defer></script>
+<head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Cheez-Its | Culinary Cookbook</title>
   <link rel="stylesheet" href="/culinary-cookbook/style.css">
 </head>
-<body>
+<body class="recipe-page-body">
   <header class="site-header">
     <div class="header-row">
-      <a href="http://localhost:1313/culinary-cookbook/" class="back-link">&larr; Back to Cookbook</a>
+      <div class="back-links">
+        <a href="https://BritnyRaser.github.io/culinary-cookbook/" class="back-link">&larr; Back to Cookbook</a>
+
+          <a href="/culinary-cookbook/categories/munchies/" class="back-link">&larr; Back to Category</a>
+
+      </div>
 
       <div class="mobile-menu">
         <button class="hamburger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="main-menu">
@@ -19,10 +24,8 @@
           <span></span>
           <span></span>
         </button>
-        <button class="add-recipe-button" type="button">Add Recipe</button>
-
         <nav id="main-menu" class="menu-panel" aria-label="Main menu">
-          <a href="http://localhost:1313/culinary-cookbook/" class="menu-item-link">Home</a>
+          <a href="https://BritnyRaser.github.io/culinary-cookbook/" class="menu-item-link">Home</a>
           <div class="menu-group">
             <div class="menu-item">
               <button class="menu-button" type="button" aria-expanded="false">
@@ -30,67 +33,461 @@
                 <span class="caret">▾</span>
               </button>
               <ul class="sub-menu">
-                
-                  
-                  
-                    <li><a href="/culinary-cookbook/categories/bakery/">Bakery</a></li>
-                  
-                
-                  
-                  
-                    <li><a href="/culinary-cookbook/categories/bright-bites/">Bright Bites</a></li>
-                  
-                
-                  
-                  
-                    <li><a href="/culinary-cookbook/categories/condiments/">Condiments</a></li>
-                  
-                
-                  
-                  
-                    <li><a href="/culinary-cookbook/categories/munchies/">Munchies</a></li>
-                  
-                
-                  
-                  
-                    <li><a href="/culinary-cookbook/categories/mystery-mixers/">Mystery Mixers</a></li>
-                  
-                
-                  
-                  
-                    <li><a href="/culinary-cookbook/categories/nom-nom-central/">Nom Nom Central</a></li>
-                  
-                
-                  
-                  
-                
-                  
-                  
-                
-                  
-                  
-                    <li><a href="/culinary-cookbook/categories/prospects/">Prospects</a></li>
-                  
-                
-                  
-                  
-                
-                  
-                  
-                
-                  
-                  
-                
-                  
-                  
-                    <li><a href="/culinary-cookbook/categories/sidekicks/">Sidekicks</a></li>
-                  
-                
-                  
-                  
-                    <li><a href="/culinary-cookbook/categories/sweet-shack/">Sweet Shack</a></li>
-                  
-                
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <li><a href="/culinary-cookbook/categories/bakery/">Bakery</a></li>
+
+
+
+
+    <li><a href="/culinary-cookbook/categories/bright-bites/">Bright Bites</a></li>
+
+
+
+
+    <li><a href="/culinary-cookbook/categories/condiments/">Condiments</a></li>
+
+
+
+
+    <li><a href="/culinary-cookbook/categories/munchies/">Munchies</a></li>
+
+
+
+
+    <li><a href="/culinary-cookbook/categories/mystery-mixers/">Mystery Mixers</a></li>
+
+
+
+
+    <li><a href="/culinary-cookbook/categories/nom-nom-central/">Nom Nom Central</a></li>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <li><a href="/culinary-cookbook/categories/prospects/">Prospects</a></li>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <li><a href="/culinary-cookbook/categories/sidekicks/">Sidekicks</a></li>
+
+
+
+
+    <li><a href="/culinary-cookbook/categories/sweet-shack/">Sweet Shack</a></li>
+
+
+
+  <li class="menu-category-divider" role="separator" aria-hidden="true"></li>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <li><a href="/culinary-cookbook/categories/pawlickin-treats/">Pawlickin&#39; Treats</a></li>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
               </ul>
             </div>
           </div>
@@ -101,158 +498,189 @@
       </div>
     </div>
 
-    <h1>Cheez-Its</h1>
+    <h1 class="visually-hidden">Cheez-Its</h1>
   </header>
 
-  
-  
-  
-  
-  
-  
-  
-  
-    
-      
-    
-  
-    
-      
-    
-  
-    
-      
-    
-  
-    
-      
-    
-  
-    
-      
-    
-  
-    
-      
-    
-  
-    
-      
-    
-  
-    
-      
-        
-      
-    
-  
-    
-  
-    
-  
-    
-  
-    
-  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
   <main class="recipe-shell">
-    
+
       <article class="recipe-card">
-        
+
           <div class="recipe-hero-image">
             <img src="/culinary-cookbook/images/recipes/cheez_its.jpg" alt="Cheez-Its" />
           </div>
-        
+
 
         <div class="recipe-header">
-          <h2>Cheez-Its</h2>
-          
-            <span class="recipe-chip">Cheese, Munchies</span>
-          
+          <div class="recipe-header-title">
+            <h2>Cheez-Its</h2>
+
+              <div class="recipe-header-meta">
+                <span class="recipe-header-category">Munchies</span>
+                <span class="recipe-header-dot" aria-hidden="true"></span>
+                <span class="recipe-header-servings">1</span>
+              </div>
+
+          </div>
+          <button class="add-recipe-button" type="button" aria-label="Add Cheez-Its to meal plan and grocery list" title="Add Recipe"></button>
         </div>
+
+
 
         <div class="recipe-content">
           <aside class="recipe-sidebar">
-            
+
               <section class="panel ingredient-panel">
                 <h3>Ingredients</h3>
                 <ol class="ingredients-list">
-                  
+
                     <li>
                       <span class="ingredient-name">Cheddar Cheese</span>
-                      
+                      —
                     </li>
-                  
+
                 </ol>
               </section>
-            
 
-            
+
+
           </aside>
 
           <section class="recipe-instructions">
             <h3>Instructions</h3>
             <ol class="steps-list">
-              
-                
-                  
+
+
+
                     <li>
-                      <p>
-                        Preheat oven to 250°F.
-                      </p>
+
+
+                          <p>Preheat oven to 250°F.</p>
+
+
                     </li>
-                  
-                
-                  
+
+
+
                     <li>
-                      <p>
-                        Cut <span class="ingredient-name">Cheddar Cheese</span> into quarters and spread out on a parchment-lined baking sheet (about an inch apart) (Optional) To resemble Cheez-its, you can add a hole to the center of each using a straw 
-                      </p>
+
+
+                          <p>Cut <span class="ingredient-name">Cheddar Cheese</span> into quarters &amp; spread out on a parchment-lined baking sheet (about an inch apart) (Optional) To resemble Cheez-its, you can add a hole to the center of each using a straw</p>
+
+
                     </li>
-                  
-                
-                  
+
+
+
                     <li>
-                      <p>
-                        Sprinkle with salt.
-                      </p>
+
+
+                          <p>Sprinkle with salt.</p>
+
+
                     </li>
-                  
-                
-                  
+
+
+
                     <li>
-                      <p>
-                        Put into oven and bake for roughly map[index:0 type:timer]. You want to to look for a golden brown color.
-                      </p>
+
+
+                          <p>Put into oven &amp; bake for roughly <span class="timer-name">35%minutes</span>. You want to to look for a golden brown color.</p>
+
+
                     </li>
-                  
-                
-                  
+
+
+
                     <li>
-                      <p>
-                        Remove from oven and let cool for 10-15 minutes.
-                      </p>
+
+
+                          <p>Remove from oven &amp; let cool for 10-15 minutes.</p>
+
+
                     </li>
-                  
-                
-              
+
+
+
             </ol>
 
+
+
             <div class="recipe-meta-row">
-              
-                
-              
-              
+
+
+
+
                 <div><strong>Source:</strong> <a href="https://nobunplease.com/my-crispy-cheddar-crisps/" target="_blank" rel="noopener noreferrer">https://nobunplease.com/my-crispy-cheddar-crisps/</a></div>
-              
-              
-                <div><strong>Tags:</strong> Cheese, Munchies</div>
-              
+
             </div>
           </section>
         </div>
       </article>
-    
+
   </main>
 
   <div id="recipeAddModal" class="recipe-add-modal-backdrop hidden" aria-hidden="true">
@@ -312,7 +740,7 @@
 
   <script>
     (function () {
-      const recipe = {"cookware":[],"ingredients":[{"alias":null,"modifiers":"","name":"Cheddar Cheese","note":null,"quantity":null,"reference":null,"relation":{"reference_target":null,"relation":{"defined_in_step":true,"referenced_from":[],"type":"definition"}}}],"inline_quantities":[],"metadata":{"map":{"Link":"https://nobunplease.com/my-crispy-cheddar-crisps/","Servings":1,"Tags":"Cheese, Munchies","Title":"Cheez-Its"}},"sections":[{"content":[{"type":"step","value":{"items":[{"type":"text","value":"Preheat oven to 250°F."}],"number":1}},{"type":"step","value":{"items":[{"type":"text","value":"Cut "},{"index":0,"type":"ingredient"},{"type":"text","value":" into quarters and spread out on a parchment-lined baking sheet (about an inch apart) (Optional) To resemble Cheez-its, you can add a hole to the center of each using a straw "}],"number":2}},{"type":"step","value":{"items":[{"type":"text","value":"Sprinkle with salt."}],"number":3}},{"type":"step","value":{"items":[{"type":"text","value":"Put into oven and bake for roughly "},{"index":0,"type":"timer"},{"type":"text","value":". You want to to look for a golden brown color."}],"number":4}},{"type":"step","value":{"items":[{"type":"text","value":"Remove from oven and let cool for 10-15 minutes."}],"number":5}}],"name":null}],"timers":[{"name":null,"quantity":{"scalable":false,"unit":"minutes","value":{"type":"number","value":{"type":"regular","value":35}}}}]};
+      const recipe = {"cookware":[],"ingredients":[{"alias":null,"modifiers":"","name":"Cheddar Cheese","note":null,"quantity":{"scalable":false,"unit":null,"value":{"type":"text","value":""}},"reference":null,"relation":{"reference_target":null,"relation":{"defined_in_step":true,"referenced_from":[],"type":"definition"}}}],"inline_quantities":[],"metadata":{"map":{"Link":"https://nobunplease.com/my-crispy-cheddar-crisps/","Servings":"1","Title":"Cheez-Its"}},"sections":[{"content":[{"type":"step","value":{"blocks":[{"items":[{"type":"text","value":"Preheat oven to 250°F."}],"type":"paragraph"}],"number":1}},{"type":"step","value":{"blocks":[{"items":[{"type":"text","value":"Cut "},{"index":0,"type":"ingredient"},{"type":"text","value":" into quarters \u0026 spread out on a parchment-lined baking sheet (about an inch apart) (Optional) To resemble Cheez-its, you can add a hole to the center of each using a straw"}],"type":"paragraph"}],"number":2}},{"type":"step","value":{"blocks":[{"items":[{"type":"text","value":"Sprinkle with salt."}],"type":"paragraph"}],"number":3}},{"type":"step","value":{"blocks":[{"items":[{"type":"text","value":"Put into oven \u0026 bake for roughly "},{"index":0,"type":"timer"},{"type":"text","value":". You want to to look for a golden brown color."}],"type":"paragraph"}],"number":4}},{"type":"step","value":{"blocks":[{"items":[{"type":"text","value":"Remove from oven \u0026 let cool for 10-15 minutes."}],"type":"paragraph"}],"number":5}}],"name":null}],"timers":[{"name":null,"quantity":{"scalable":false,"unit":null,"value":{"type":"text","value":"35%minutes"}}}]};
       const modal = document.getElementById('recipeAddModal');
       const submitButton = document.getElementById('recipeAddSubmit');
       const cancelButton = document.getElementById('recipeAddCancel');
@@ -515,6 +943,33 @@
       });
 
       renderIngredientList();
+    })();
+  </script>
+  <script>
+    (function () {
+      const ingredientButtons = document.querySelectorAll('.ingredient-amount-trigger');
+
+      function closeIngredientPopups(except) {
+        ingredientButtons.forEach((button) => {
+          if (button === except) return;
+          button.classList.remove('is-open');
+          button.setAttribute('aria-expanded', 'false');
+        });
+      }
+
+      ingredientButtons.forEach((button) => {
+        button.addEventListener('click', (event) => {
+          event.stopPropagation();
+          const isOpen = button.classList.toggle('is-open');
+          button.setAttribute('aria-expanded', String(isOpen));
+          closeIngredientPopups(isOpen ? button : null);
+        });
+      });
+
+      document.addEventListener('click', () => closeIngredientPopups());
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') closeIngredientPopups();
+      });
     })();
   </script>
   <script>

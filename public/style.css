@@ -1293,7 +1293,9 @@ body.home-page-body .category-dial {
 }
 
 .recipe-note--intro {
-  margin-top: 0.9rem;
+  position: relative;
+  z-index: 3;
+  margin-top: -0.5rem;
   margin-bottom: 0.35rem;
 }
 
@@ -1350,12 +1352,13 @@ body.home-page-body .category-dial {
   line-height: 1.55;
 }
 
+.ingredients-list li::marker {
+  color: #71806b;
+}
+
 .ingredient-name {
   color: #315f78;
   font-weight: 700;
-  padding: 0.08em 0.28em;
-  border-radius: 6px;
-  background: rgba(49, 95, 120, 0.09);
 }
 
 .ingredient-amount-trigger {
@@ -1414,17 +1417,11 @@ body.home-page-body .category-dial {
 .cookware-name {
   color: #9a5547;
   font-weight: 700;
-  padding: 0.08em 0.28em;
-  border-radius: 6px;
-  background: rgba(154, 85, 71, 0.09);
 }
 
 .timer-name {
   color: #5d744f;
   font-weight: 700;
-  padding: 0.08em 0.28em;
-  border-radius: 6px;
-  background: rgba(93, 116, 79, 0.10);
 }
 
 .recipe-instructions {

@@ -54,13 +54,19 @@ step-by-step cooking directions.-->
   {{ $recipeTitle := .Title }}
   {{ $categoryTitle := "" }}
   {{ with index (.GetTerms "categories") 0 }}{{ $categoryTitle = .Title }}{{ end }}
-  {{ $categoryTitle := "" }}
-  {{ with index (.GetTerms "categories") 0 }}{{ $categoryTitle = .Title }}{{ end }}
   {{ $servings := "" }}
   {{ with $recipe.metadata.map.Servings }}{{ $servings = . }}{{ else }}{{ with $recipe.metadata.map.servings }}{{ $servings = . }}{{ end }}{{ end }}
   {{ $noteText := "" }}
   {{ with $recipe.metadata.map.Note }}{{ $noteText = . }}{{ else }}{{ with $recipe.metadata.map.note }}{{ $noteText = . }}{{ end }}{{ end }}
-  {{ $noteInBody := strings.Contains .RawContent "Note(s)" }}
+  {{ $sourcePath := replace .File.Path "\\" "/" }}
+  {{ $sourceText := readFile $sourcePath }}
+  {{ if eq $sourceText "" }}
+    {{ $sourceText = readFile (replace $sourcePath "recipes/" "recipes_toggle/" 1) }}
+  {{ end }}
+  {{ $sourceParts := split $sourceText "---" }}
+  {{ $bodyText := "" }}
+  {{ if gt (len $sourceParts) 2 }}{{ $bodyText = index $sourceParts 2 }}{{ end }}
+  {{ $noteInBody := and (ne $noteText "") (strings.Contains $bodyText "Note(s):") }}
   {{ $slug := lower $recipeTitle | urlize }}
   {{ $slugUnderscore := replace $slug "-" "_" }}
   {{ $recipeImage := "" }}
@@ -126,7 +132,7 @@ step-by-step cooking directions.-->
               <section class="panel ingredient-panel">
                 <h3>Ingredients</h3>
                 <ol class="ingredients-list">
-                  {{ range $recipe.ingredients }}
+                  {{ range sort $recipe.ingredients "name" }}
                     <li>
                       <span class="ingredient-name">{{ .name }}</span>
                       {{ with .quantity }}

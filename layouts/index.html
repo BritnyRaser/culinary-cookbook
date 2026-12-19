@@ -6,7 +6,7 @@
   <title>{{ .Site.Title }}</title>
   <link rel="stylesheet" href="{{ "style.css" | relURL }}">
 </head>
-<body>
+<body class="home-page-body">
   {{ with .Site.Params.main_banner }}
     {{ $normalized := strings.TrimPrefix "/" . }}
     {{ $paramImage := printf "static/%s" $normalized }}
@@ -172,38 +172,8 @@
             {{ end }}
           {{ end }}
           {{ $ingredientTags := delimit $ingredientNames ", " }}
-          {{ $recipeImage := "" }}
-          {{ $slug := lower $title | urlize }}
-          {{ $slugUnderscore := replace $slug "-" "_" }}
-          {{ $recipeCandidates := slice
-            (printf "static/images/recipes/%s.png" $slug)
-            (printf "static/images/recipes/%s.jpg" $slug)
-            (printf "static/images/recipes/%s.jpeg" $slug)
-            (printf "static/images/recipes/%s.svg" $slug)
-            (printf "static/images/recipes/%s.webp" $slug)
-            (printf "static/images/recipes/%s.gif" $slug)
-            (printf "static/images/recipes/%s.png" $slugUnderscore)
-            (printf "static/images/recipes/%s.jpg" $slugUnderscore)
-            (printf "static/images/recipes/%s.jpeg" $slugUnderscore)
-            (printf "static/images/recipes/%s.svg" $slugUnderscore)
-            (printf "static/images/recipes/%s.webp" $slugUnderscore)
-            (printf "static/images/recipes/%s.gif" $slugUnderscore)
-          }}
-
-          {{ range $recipeCandidates }}
-            {{ if eq $recipeImage "" }}
-              {{ if fileExists . }}
-                {{ $recipeImage = printf "images/recipes/%s" (replace . "static/images/recipes/" "") }}
-              {{ end }}
-            {{ end }}
-          {{ end }}
-
           <article class="recipe-card home-recipe-card" data-name="{{ $title }}" data-tags="{{ $tags }}" data-categories="{{ $categoryNames }}" data-ingredients="{{ $ingredientTags }}">
-            <a href="{{ .RelPermalink }}" class="recipe-image-link">
-              {{ with $recipeImage }}
-                <img src="{{ . | relURL }}" alt="{{ $title }}" class="recipe-image">
-              {{ end }}
-            </a>
+            {{ partial "recipe-card-image.html" . }}
             <h3><a href="{{ .RelPermalink }}">{{ $title }}</a></h3>
             {{ with $tags }}
               <p class="recipe-meta">{{ $tags }}</p>

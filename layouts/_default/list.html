@@ -1573,10 +1573,7 @@
 
         <div class="recipe-grid category-recipe-grid">
           {{ range $allRecipes }}
-            {{ $recipeImage := "" }}
             {{ $recipeTitle := .Title }}
-            {{ $slug := lower $recipeTitle | urlize }}
-            {{ $slugUnderscore := replace $slug "-" "_" }}
             {{ $recipeTags := "" }}
             {{ $recipeKey := .File.TranslationBaseName }}
             {{ $recipeData := index hugo.Data.recipes $recipeKey }}
@@ -1601,35 +1598,9 @@
               {{ end }}
             {{ end }}
             {{ $ingredientTags := delimit $ingredientNames ", " }}
-            {{ $recipeCandidates := slice
-              (printf "static/images/recipes/%s.png" $slug)
-              (printf "static/images/recipes/%s.jpg" $slug)
-              (printf "static/images/recipes/%s.jpeg" $slug)
-              (printf "static/images/recipes/%s.svg" $slug)
-              (printf "static/images/recipes/%s.webp" $slug)
-              (printf "static/images/recipes/%s.gif" $slug)
-              (printf "static/images/recipes/%s.png" $slugUnderscore)
-              (printf "static/images/recipes/%s.jpg" $slugUnderscore)
-              (printf "static/images/recipes/%s.jpeg" $slugUnderscore)
-              (printf "static/images/recipes/%s.svg" $slugUnderscore)
-              (printf "static/images/recipes/%s.webp" $slugUnderscore)
-              (printf "static/images/recipes/%s.gif" $slugUnderscore)
-            }}
-
-            {{ range $recipeCandidates }}
-              {{ if eq $recipeImage "" }}
-                {{ if fileExists . }}
-                  {{ $recipeImage = printf "images/recipes/%s" (replace . "static/images/recipes/" "") }}
-                {{ end }}
-              {{ end }}
-            {{ end }}
 
             <article class="recipe-card category-card" data-name="{{ $recipeTitle }}" data-tags="{{ $recipeTags }}" data-categories="{{ $recipeCategoryNames }}" data-ingredients="{{ $ingredientTags }}">
-              <a href="{{ .RelPermalink }}" class="recipe-image-link">
-                {{ with $recipeImage }}
-                  <img src="{{ . | relURL }}" alt="{{ $recipeTitle }}" class="recipe-image">
-                {{ end }}
-              </a>
+              {{ partial "recipe-card-image.html" . }}
               <h3><a href="{{ .RelPermalink }}">{{ $recipeTitle }}</a></h3>
             </article>
           {{ end }}

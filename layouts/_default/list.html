@@ -173,96 +173,120 @@
   {{ if eq .Title "Meal Plan" }}
     <style>
       .meal-plan-page {
-        max-width: 1300px;
+        max-width: 1240px;
         margin: 0 auto;
-        padding: 0 1rem 2rem;
-        color: #204960;
-      }
-      .meal-plan-banner {
-        width: min(100%, 980px);
-        margin: 0 auto 0.75rem;
-        border-radius: 18px 18px 12px 12px;
-        background: linear-gradient(180deg, #e7d7b8 0%, #d5b68f 100%);
-        border: 4px solid rgba(36, 80, 80, 0.75);
-        box-shadow: inset 0 0 0 2px rgba(255,255,255,0.2), 0 10px 30px rgba(48, 73, 60, 0.08);
-        text-align: center;
-        padding: 1.05rem 1rem 1.25rem;
-        color: #0e5962;
-        font-family: Georgia, "Times New Roman", serif;
-        font-style: italic;
-        font-weight: 700;
-        font-size: clamp(2.5rem, 5vw, 5.2rem);
-        line-height: 1;
-        letter-spacing: 0.04em;
+        padding: 0 1.25rem 3.5rem;
+        color: #243d4a;
       }
       .meal-plan-header {
         display: flex;
         align-items: center;
-        justify-content: flex-end;
-        margin-bottom: 0.75rem;
-        width: 100%;
+        justify-content: space-between;
+        gap: 1.25rem;
+        margin: 0 0 1.25rem;
+        padding: 1.7rem 0 0.65rem;
+      }
+      .meal-plan-heading {
+        min-width: 0;
+      }
+      .meal-plan-eyebrow {
+        margin: 0 0 0.35rem;
+        color: #6f8b7c;
+        font-size: 0.72rem;
+        font-weight: 800;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+      }
+      .meal-plan-heading h1 {
+        margin: 0;
+        color: #173e4c;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(2.25rem, 5vw, 3.8rem);
+        line-height: 1;
+        letter-spacing: -0.035em;
+      }
+      .meal-plan-summary {
+        display: flex;
+        align-items: center;
+        gap: 0.65rem;
+        margin-top: 0.75rem;
+        color: #687d84;
+        font-size: 0.86rem;
+        font-weight: 650;
+      }
+      .meal-plan-summary strong {
+        color: #1b6b73;
+      }
+      .meal-plan-actions {
+        display: flex;
+        align-items: center;
+        gap: 0.65rem;
+        flex-shrink: 0;
+      }
+      .meal-plan-action,
+      .meal-plan-clear {
+        min-height: 44px;
+        border-radius: 999px;
+        padding: 0.72rem 1rem;
+        font-size: 0.76rem;
+        font-weight: 800;
+        letter-spacing: 0.035em;
+        cursor: pointer;
+        transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
       }
       .meal-plan-action {
         display: inline-flex;
         align-items: center;
         justify-content: center;
         gap: 0.5rem;
-        background: linear-gradient(180deg, #0d6a73 0%, #0d5e67 100%);
+        background: #1b6b73;
         color: #ffffff;
         border: none;
-        border-radius: 12px;
-        padding: 0.8rem 1.1rem;
-        font-size: 0.8rem;
-        font-weight: 800;
-        letter-spacing: 0.04em;
-        text-transform: uppercase;
-        cursor: pointer;
-        box-shadow: 0 8px 18px rgba(13, 94, 103, 0.18);
+        box-shadow: 0 10px 24px rgba(27, 107, 115, 0.18);
       }
       .meal-plan-action::before {
         content: "🛒";
         font-size: 1.05rem;
       }
+      .meal-plan-clear {
+        background: rgba(255,255,255,0.74);
+        color: #58717a;
+        border: 1px solid #dce7e5;
+      }
+      .meal-plan-action:hover,
+      .meal-plan-clear:hover {
+        transform: translateY(-2px);
+      }
       .meal-plan-surface {
-        background: rgba(248, 243, 237, 0.95);
-        border: 1px solid rgba(74, 89, 96, 0.08);
-        border-radius: 22px;
-        box-shadow: 0 12px 28px rgba(15,88,105,0.08);
+        background: #fffdfa;
+        border: 1px solid #e5e9e4;
+        border-radius: 20px;
+        box-shadow: 0 18px 45px rgba(48, 67, 58, 0.09);
         overflow-x: auto;
       }
       .meal-plan-grid {
         display: grid;
-        grid-template-columns: 140px repeat(4, minmax(195px, 1fr));
+        grid-template-columns: 126px repeat(4, minmax(190px, 1fr));
         min-width: 930px;
       }
       .meal-plan-row {
         display: contents;
       }
       .meal-plan-cell {
-        padding: 0.8rem 0.75rem;
-        border-right: 1px solid rgba(128, 113, 93, 0.18);
-        border-bottom: 1px solid rgba(128, 113, 93, 0.18);
-        background: #efe5d8;
+        padding: 0.75rem;
+        border-right: 1px solid #edf0ec;
+        border-bottom: 1px solid #edf0ec;
+        background: #fff;
       }
-      .meal-plan-row[data-row-index="0"] .meal-plan-row-label { background: #f3a39f; }
-      .meal-plan-row[data-row-index="1"] .meal-plan-row-label { background: #ecb571; }
-      .meal-plan-row[data-row-index="2"] .meal-plan-row-label { background: #e7d17d; }
-      .meal-plan-row[data-row-index="3"] .meal-plan-row-label { background: #8bbf96; }
-      .meal-plan-row[data-row-index="4"] .meal-plan-row-label { background: #86aac8; }
-      .meal-plan-row[data-row-index="5"] .meal-plan-row-label { background: #9b8ed6; }
-      .meal-plan-row[data-row-index="6"] .meal-plan-row-label { background: #caa0e8; }
-      .meal-plan-row[data-row-index="0"] .meal-plan-slot,
-      .meal-plan-row[data-row-index="1"] .meal-plan-slot,
-      .meal-plan-row[data-row-index="2"] .meal-plan-slot,
-      .meal-plan-row[data-row-index="3"] .meal-plan-slot,
-      .meal-plan-row[data-row-index="4"] .meal-plan-slot,
-      .meal-plan-row[data-row-index="5"] .meal-plan-slot,
-      .meal-plan-row[data-row-index="6"] .meal-plan-slot {
-        background: #e7d7bf;
-      }
+      .meal-plan-row[data-row-index="0"] .meal-plan-row-label { background: #fff5ed; color: #a15f3f; }
+      .meal-plan-row[data-row-index="1"] .meal-plan-row-label { background: #edf7f3; color: #477a67; }
+      .meal-plan-row[data-row-index="2"] .meal-plan-row-label { background: #eef4fa; color: #557a9a; }
+      .meal-plan-row[data-row-index="3"] .meal-plan-row-label { background: #f3f0f8; color: #74648d; }
+      .meal-plan-row[data-row-index="4"] .meal-plan-row-label { background: #fff7dc; color: #927c3d; }
+      .meal-plan-row[data-row-index="5"] .meal-plan-row-label { background: #fdf0ef; color: #9a625c; }
+      .meal-plan-row[data-row-index="6"] .meal-plan-row-label { background: #edf2eb; color: #66795e; }
       .meal-plan-header-cell,
       .meal-plan-row-label {
-        color: #ffffff;
         font-weight: 800;
         letter-spacing: 0.04em;
         text-transform: uppercase;
@@ -273,10 +297,11 @@
         text-align: center;
       }
       .meal-plan-header-cell {
-        min-height: 64px;
-        background: linear-gradient(180deg, #0d5f6c 0%, #0c5160 100%);
-        border-right: 1px solid rgba(255,255,255,0.2);
-        border-bottom: 1px solid rgba(255,255,255,0.2);
+        min-height: 58px;
+        color: #55717a;
+        background: #f6f8f5;
+        border-right: 1px solid #e7ece7;
+        border-bottom: 1px solid #e7ece7;
       }
       .meal-plan-row-label {
         min-height: 84px;
@@ -293,23 +318,29 @@
         display: flex;
         flex-direction: column;
         gap: 0.7rem;
-        background: #e7d7bf;
+        background: #fff;
       }
       .meal-slot-add {
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        color: #1d4d5d;
-        background: rgba(255,255,255,0.4);
-        border: 1px solid rgba(29, 77, 93, 0.15);
-        border-radius: 10px;
-        min-height: 42px;
+        color: #668187;
+        background: #f7faf8;
+        border: 1px dashed #cad8d2;
+        border-radius: 12px;
+        min-height: 44px;
         width: 100%;
         padding: 0.4rem 0.6rem;
         font-size: 0.8rem;
         font-weight: 700;
         cursor: pointer;
         text-align: center;
+        transition: border-color 0.18s ease, color 0.18s ease, background 0.18s ease;
+      }
+      .meal-slot-add:hover {
+        border-color: #74a5a0;
+        color: #1b6b73;
+        background: #edf7f5;
       }
       .meal-slot-search {
         display: none;
@@ -483,9 +514,16 @@
         cursor: pointer;
       }
       @media (max-width: 900px) {
+        .meal-plan-page {
+          padding-inline: 0.75rem;
+        }
         .meal-plan-header {
           flex-direction: column;
           align-items: stretch;
+        }
+        .meal-plan-actions {
+          display: grid;
+          grid-template-columns: 0.8fr 1.2fr;
         }
         .meal-plan-action {
           width: 100%;
@@ -496,6 +534,16 @@
         .meal-plan-mobile {
           display: block;
         }
+        .meal-plan-mobile-body {
+          background: #f7f9f6;
+        }
+        .meal-plan-mobile-slot {
+          grid-template-columns: 92px 1fr;
+          background: #fff;
+        }
+        .meal-plan-mobile-toggle {
+          background: var(--card-color, #1b6b73);
+        }
       }
       @media (min-width: 901px) {
         .meal-plan-mobile {
@@ -505,10 +553,20 @@
     </style>
 
     <section class="meal-plan-page">
-      <div class="meal-plan-banner">Meal Plan</div>
-
       <header class="meal-plan-header">
-        <button type="button" class="meal-plan-action">Add to Grocery List</button>
+        <div class="meal-plan-heading">
+          <p class="meal-plan-eyebrow">This week's menu</p>
+          <h1>Meal Plan</h1>
+          <div class="meal-plan-summary">
+            <strong id="meal-plan-count">0 meals planned</strong>
+            <span aria-hidden="true">•</span>
+            <span id="meal-plan-days">0 of 7 days started</span>
+          </div>
+        </div>
+        <div class="meal-plan-actions">
+          <button type="button" class="meal-plan-clear">Clear week</button>
+          <button type="button" class="meal-plan-action">Add to Grocery List</button>
+        </div>
       </header>
 
       <div class="meal-plan-surface" aria-label="Meal plan schedule">
@@ -605,6 +663,17 @@
 
         const mealPlanState = loadMealPlanState();
 
+        function updatePlanSummary() {
+          const count = days.reduce((total, day) => {
+            return total + mealTimes.reduce((dayTotal, time) => dayTotal + (mealPlanState[day][time]?.length || 0), 0);
+          }, 0);
+          const activeDays = days.filter((day) => mealTimes.some((time) => (mealPlanState[day][time]?.length || 0) > 0)).length;
+          const countText = document.getElementById('meal-plan-count');
+          const dayText = document.getElementById('meal-plan-days');
+          if (countText) countText.textContent = `${count} ${count === 1 ? 'meal' : 'meals'} planned`;
+          if (dayText) dayText.textContent = `${activeDays} of 7 ${activeDays === 1 ? 'day' : 'days'} started`;
+        }
+
         const getMatches = (term) => {
           const normalized = (term || '').trim().toLowerCase();
           if (!normalized) return [];
@@ -621,6 +690,7 @@
           mealList.splice(Number(index), 1);
           saveMealPlanState(mealPlanState);
           renderSlot(day, time);
+          updatePlanSummary();
         }
 
         function renderMealItem(day, time, name, index) {
@@ -847,6 +917,7 @@
               if (input) input.value = '';
               hideSuggestionsForSlot(slot);
               renderSlot(day, time);
+              updatePlanSummary();
             });
             suggestionBox.appendChild(button);
           });
@@ -955,6 +1026,58 @@
         bindSlotInteractions();
         renderAllSlots();
         renderMobileCards();
+        updatePlanSummary();
+
+        const clearButton = document.querySelector('.meal-plan-clear');
+        if (clearButton) {
+          clearButton.addEventListener('click', () => {
+            days.forEach((day) => {
+              mealTimes.forEach((time) => {
+                mealPlanState[day][time] = [];
+              });
+            });
+            saveMealPlanState(mealPlanState);
+            renderAllSlots();
+            renderMobileCards();
+            updatePlanSummary();
+          });
+        }
+
+        const groceryButton = document.querySelector('.meal-plan-action');
+        if (groceryButton) {
+          groceryButton.addEventListener('click', () => {
+            const plannedRecipes = new Set();
+            days.forEach((day) => {
+              mealTimes.forEach((time) => {
+                (mealPlanState[day][time] || []).forEach((name) => plannedRecipes.add(name));
+              });
+            });
+
+            if (!plannedRecipes.size) {
+              groceryButton.textContent = 'Plan a meal first';
+              window.setTimeout(() => { groceryButton.textContent = 'Add to Grocery List'; }, 1800);
+              return;
+            }
+
+            try {
+              const raw = localStorage.getItem('groceryState_v1');
+              const groceryState = raw ? JSON.parse(raw) : {};
+              if (!Array.isArray(groceryState.Miscellaneous)) groceryState.Miscellaneous = [];
+
+              plannedRecipes.forEach((name) => {
+                const alreadyAdded = groceryState.Miscellaneous.some((item) => item.name === name);
+                if (!alreadyAdded) groceryState.Miscellaneous.push({ name, amount: '1', unit: 'each' });
+              });
+              localStorage.setItem('groceryState_v1', JSON.stringify(groceryState));
+            } catch (error) {
+              console.warn('Failed to add planned meals to the grocery list:', error);
+              return;
+            }
+
+            groceryButton.textContent = 'Added to Grocery List';
+            window.setTimeout(() => { groceryButton.textContent = 'Add to Grocery List'; }, 1800);
+          });
+        }
       })();
     </script>
   {{ else if eq .Title "Grocery List" }}

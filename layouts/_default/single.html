@@ -10,7 +10,7 @@ step-by-step cooking directions.-->
   <title>{{ .Title }} | {{ .Site.Title }}</title>
   <link rel="stylesheet" href="{{ "style.css" | relURL }}">
 </head>
-<body>
+<body class="recipe-page-body">
   <header class="site-header">
     <div class="header-row">
       <div class="back-links">
@@ -26,8 +26,6 @@ step-by-step cooking directions.-->
           <span></span>
           <span></span>
         </button>
-        <button class="add-recipe-button" type="button">Add Recipe</button>
-
         <nav id="main-menu" class="menu-panel" aria-label="Main menu">
           <a href="{{ .Site.BaseURL }}" class="menu-item-link">Home</a>
           <div class="menu-group">
@@ -48,12 +46,19 @@ step-by-step cooking directions.-->
       </div>
     </div>
 
-    <h1>{{ .Title }}</h1>
+    <h1 class="visually-hidden">{{ .Title }}</h1>
   </header>
 
   {{ $recipeKey := .File.TranslationBaseName }}
   {{ $recipe := index hugo.Data.recipes $recipeKey }}
   {{ $recipeTitle := .Title }}
+  {{ $servings := "" }}
+  {{ with $recipe.metadata.map.Servings }}{{ $servings = . }}{{ else }}{{ with $recipe.metadata.map.servings }}{{ $servings = . }}{{ end }}{{ end }}
+  {{ $categoryTitle := "" }}
+  {{ with index (.GetTerms "categories") 0 }}{{ $categoryTitle = .Title }}{{ end }}
+  {{ $noteText := "" }}
+  {{ with $recipe.metadata.map.Note }}{{ $noteText = . }}{{ else }}{{ with $recipe.metadata.map.note }}{{ $noteText = . }}{{ end }}{{ end }}
+  {{ $noteInBody := strings.Contains .RawContent "Note(s)" }}
   {{ $slug := lower $recipeTitle | urlize }}
   {{ $slugUnderscore := replace $slug "-" "_" }}
   {{ $recipeImage := "" }}
@@ -89,15 +94,29 @@ step-by-step cooking directions.-->
         {{ end }}
 
         <div class="recipe-header">
-          <h2>{{ $recipeTitle }}</h2>
-          {{ with $recipe.metadata.map.Tags }}
-            <span class="recipe-chip">{{ . }}</span>
-          {{ else }}
-            {{ with $recipe.metadata.map.tags }}
+          <div class="recipe-header-title">
+            <h2>{{ $recipeTitle }}</h2>
+            <div class="recipe-header-meta">
+              {{ with $categoryTitle }}<span>{{ . }}</span>{{ end }}
+              {{ with $servings }}<span>{{ . }}</span>{{ end }}
+            </div>
+            {{ with $recipe.metadata.map.Tags }}
               <span class="recipe-chip">{{ . }}</span>
+            {{ else }}
+              {{ with $recipe.metadata.map.tags }}
+                <span class="recipe-chip">{{ . }}</span>
+              {{ end }}
             {{ end }}
-          {{ end }}
+          </div>
+          <button class="add-recipe-button" type="button" aria-label="Add {{ $recipeTitle }} to meal plan and grocery list" title="Add Recipe"></button>
         </div>
+
+        {{ if and (ne $noteText "") (not $noteInBody) }}
+          <aside class="recipe-note recipe-note--intro" aria-label="Recipe note">
+            <strong>Note(s)</strong>
+            <span>{{ $noteText }}</span>
+          </aside>
+        {{ end }}
 
         <div class="recipe-content">
           <aside class="recipe-sidebar">
@@ -163,14 +182,14 @@ step-by-step cooking directions.-->
               {{ end }}
             </ol>
 
+            {{ if and (ne $noteText "") $noteInBody }}
+              <aside class="recipe-note recipe-note--end" aria-label="Recipe note">
+                <strong>Note(s)</strong>
+                <span>{{ $noteText }}</span>
+              </aside>
+            {{ end }}
+
             <div class="recipe-meta-row">
-              {{ with $recipe.metadata.map.Note }}
-                <div><strong>Note:</strong> {{ . }}</div>
-              {{ else }}
-                {{ with $recipe.metadata.map.note }}
-                  <div><strong>Note:</strong> {{ . }}</div>
-                {{ end }}
-              {{ end }}
               {{ with $recipe.metadata.map.Link }}
                 <div><strong>Source:</strong> <a href="{{ . }}" target="_blank" rel="noopener noreferrer">{{ . }}</a></div>
               {{ else }}

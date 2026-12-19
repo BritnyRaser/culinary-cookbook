@@ -1402,6 +1402,20 @@ body.home-page-body .category-dial {
   }
 }
 
+@media (min-width: 769px) {
+  .ingredients-list li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: 0.35em;
+  }
+
+  .ingredient-amount {
+    order: -1;
+    display: inline;
+  }
+}
+
 .ingredient-amount-trigger {
   position: relative;
   display: inline;

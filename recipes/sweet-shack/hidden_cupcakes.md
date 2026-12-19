@@ -2,7 +2,9 @@
 Title: Hidden Cupcakes
 Servings: 24 muffins
 Tags: Homemade
-Note(s): A classic vintage recipe commonly known today as Black Bottom Cupcakes or Chocolate Surprise Cupcakes. Passed down through the Raser family from Grandma Helen Raser.
+Note(s): A classic vintage recipe commonly known today as Black Bottom Cupcakes or Chocolate Surprise Cupcakes. Passed down through the Heilman family.
+hidden_cupcakes_00: Grandma Helen Raser’s original handwritten card
+Family Memories: hidden_cupcakes_02 "the back of the card";
 ---
 
 Preheat the oven to 350°F. Line 24 #muffin cups{} with paper liners or grease them.

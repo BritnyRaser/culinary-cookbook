@@ -1,1 +1,43 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Mystery Mixers on Culinary Cookbook</title><link>https://BritnyRaser.github.io/culinary-cookbook/categories/mystery-mixers/</link><description>Recent content in Mystery Mixers on Culinary Cookbook</description><generator>Hugo</generator><language>en</language><atom:link href="https://BritnyRaser.github.io/culinary-cookbook/categories/mystery-mixers/index.xml" rel="self" type="application/rss+xml"/><item><title>Brazilian Lemonade</title><link>https://BritnyRaser.github.io/culinary-cookbook/recipes/mystery-mixers/brazilian_lemonade/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://BritnyRaser.github.io/culinary-cookbook/recipes/mystery-mixers/brazilian_lemonade/</guid><description/></item><item><title>Cranberria Slush</title><link>https://BritnyRaser.github.io/culinary-cookbook/recipes/mystery-mixers/cranberria_slush/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://BritnyRaser.github.io/culinary-cookbook/recipes/mystery-mixers/cranberria_slush/</guid><description/></item><item><title>Egg Smoothie</title><link>https://BritnyRaser.github.io/culinary-cookbook/recipes/mystery-mixers/egg_smoothie/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://BritnyRaser.github.io/culinary-cookbook/recipes/mystery-mixers/egg_smoothie/</guid><description/></item><item><title>Redeye</title><link>https://BritnyRaser.github.io/culinary-cookbook/recipes/mystery-mixers/redeye/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://BritnyRaser.github.io/culinary-cookbook/recipes/mystery-mixers/redeye/</guid><description/></item></channel></rss>
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>Mystery Mixers on Culinary Cookbook</title>
+		<link>https://BritnyRaser.github.io/culinary-cookbook/categories/mystery-mixers/</link>
+		<description>Recent content in Mystery Mixers on Culinary Cookbook</description>
+		<generator>Hugo</generator>
+		<language>en</language>
+		
+		
+		
+		
+			<atom:link href="https://BritnyRaser.github.io/culinary-cookbook/categories/mystery-mixers/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>Brazilian Lemonade</title>
+				<link>https://BritnyRaser.github.io/culinary-cookbook/recipes/mystery-mixers/brazilian_lemonade/</link>
+				<pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+				<guid>https://BritnyRaser.github.io/culinary-cookbook/recipes/mystery-mixers/brazilian_lemonade/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Cranberria Slush</title>
+				<link>https://BritnyRaser.github.io/culinary-cookbook/recipes/mystery-mixers/cranberria_slush/</link>
+				<pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+				<guid>https://BritnyRaser.github.io/culinary-cookbook/recipes/mystery-mixers/cranberria_slush/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Egg Smoothie</title>
+				<link>https://BritnyRaser.github.io/culinary-cookbook/recipes/mystery-mixers/egg_smoothie/</link>
+				<pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+				<guid>https://BritnyRaser.github.io/culinary-cookbook/recipes/mystery-mixers/egg_smoothie/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Redeye</title>
+				<link>https://BritnyRaser.github.io/culinary-cookbook/recipes/mystery-mixers/redeye/</link>
+				<pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+				<guid>https://BritnyRaser.github.io/culinary-cookbook/recipes/mystery-mixers/redeye/</guid>
+				<description></description>
+			</item>
+	</channel>
+</rss>

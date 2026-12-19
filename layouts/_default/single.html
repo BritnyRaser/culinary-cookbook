@@ -70,6 +70,7 @@ step-by-step cooking directions.-->
   {{ $slug := lower $recipeTitle | urlize }}
   {{ $slugUnderscore := replace $slug "-" "_" }}
   {{ $recipeImage := "" }}
+  {{ $extensions := slice "png" "jpg" "jpeg" "svg" "webp" "gif" }}
   {{ $recipeCandidates := slice
     (printf "static/images/recipes/%s.png" $slug)
     (printf "static/images/recipes/%s.jpg" $slug)
@@ -92,6 +93,29 @@ step-by-step cooking directions.-->
     {{ end }}
   {{ end }}
 
+  {{ $titleImageKey := printf "%s_00" $slugUnderscore }}
+  {{ $titleImageCaption := index $recipe.metadata.map $titleImageKey }}
+  {{ $titleImage := "" }}
+  {{ if $titleImageCaption }}
+    {{ range $extensions }}
+      {{ if eq $titleImage "" }}
+        {{ $titleCandidate := printf "static/images/recipes/%s.%s" $titleImageKey . }}
+        {{ if fileExists $titleCandidate }}
+          {{ $titleImage = printf "images/recipes/%s" (replace $titleCandidate "static/images/recipes/" "") }}
+        {{ end }}
+      {{ end }}
+    {{ end }}
+  {{ end }}
+
+  {{ $familyMemoriesText := "" }}
+  {{ with index $recipe.metadata.map "Family Memories" }}
+    {{ $familyMemoriesText = . }}
+  {{ else }}
+    {{ with index $recipe.metadata.map "family memories" }}
+      {{ $familyMemoriesText = . }}
+    {{ end }}
+  {{ end }}
+
   <main class="recipe-shell">
     {{ if $recipe }}
       <article class="recipe-card">
@@ -105,9 +129,12 @@ step-by-step cooking directions.-->
           </div>
         {{ end }}
 
-        <div class="recipe-header">
+        <div class="recipe-header{{ if $titleImage }} recipe-header--with-title-photo{{ end }}">
           <div class="recipe-header-title">
-            <h2>{{ $recipeTitle }}</h2>
+            <div class="recipe-title-with-button">
+              <h2>{{ $recipeTitle }}</h2>
+              <button class="add-recipe-button" type="button" aria-label="Add {{ $recipeTitle }} to meal plan and grocery list" title="Add Recipe"></button>
+            </div>
             {{ if or (ne $categoryTitle "") (ne $servings "") }}
               <div class="recipe-header-meta">
                 {{ with $categoryTitle }}<span class="recipe-header-category">{{ . }}</span>{{ end }}
@@ -116,7 +143,12 @@ step-by-step cooking directions.-->
               </div>
             {{ end }}
           </div>
-          <button class="add-recipe-button" type="button" aria-label="Add {{ $recipeTitle }} to meal plan and grocery list" title="Add Recipe"></button>
+          {{ with $titleImage }}
+            <button class="title-photo-00 recipe-photo-trigger" type="button" data-photo="{{ . | relURL }}" data-caption="{{ $titleImageCaption }}">
+              <img src="{{ . | relURL }}" alt="{{ $titleImageCaption }}" />
+              {{ with $titleImageCaption }}<span class="title-photo-caption">{{ . }}</span>{{ end }}
+            </button>
+          {{ end }}
         </div>
 
         {{ if and (ne $noteText "") (not $noteInBody) }}
@@ -124,6 +156,15 @@ step-by-step cooking directions.-->
             <strong>Note(s)</strong>
             <span>{{ $noteText }}</span>
           </aside>
+        {{ end }}
+
+        {{ with $titleImage }}
+          <section class="title-photo-mobile" aria-label="Recipe image">
+            <button class="title-photo-mobile-button recipe-photo-trigger" type="button" data-photo="{{ . | relURL }}" data-caption="{{ $titleImageCaption }}">
+              <img src="{{ . | relURL }}" alt="{{ $titleImageCaption }}" />
+              {{ with $titleImageCaption }}<span class="title-photo-caption">{{ . }}</span>{{ end }}
+            </button>
+          </section>
         {{ end }}
 
         <div class="recipe-content">
@@ -215,11 +256,60 @@ step-by-step cooking directions.-->
             </div>
           </section>
         </div>
+
+        {{ if ne $familyMemoriesText "" }}
+          <section class="family-memories" aria-labelledby="family-memories-heading">
+            <div class="family-memories-heading">
+              <h3 id="family-memories-heading">Family Memories</h3>
+            </div>
+            <div class="family-memories-grid">
+              {{ range $memoryIndex, $memoryEntry := split $familyMemoriesText ";" }}
+                {{ $memoryEntry = strings.TrimSpace $memoryEntry }}
+                {{ if ne $memoryEntry "" }}
+                  {{ $memoryName := $memoryEntry }}
+                  {{ $memoryCaption := "" }}
+                  {{ $quoteParts := split $memoryEntry "\"" }}
+                  {{ if gt (len $quoteParts) 1 }}
+                    {{ $memoryName = strings.TrimSpace (index $quoteParts 0) }}
+                    {{ $memoryCaption = strings.TrimSpace (index $quoteParts 1) }}
+                  {{ end }}
+                  {{ $memoryImage := "" }}
+                  {{ range $extensions }}
+                    {{ if eq $memoryImage "" }}
+                      {{ $memoryCandidate := printf "static/images/recipes/%s.%s" $memoryName . }}
+                      {{ if fileExists $memoryCandidate }}
+                        {{ $memoryImage = printf "images/recipes/%s" (replace $memoryCandidate "static/images/recipes/" "") }}
+                      {{ end }}
+                    {{ end }}
+                  {{ end }}
+                  {{ if ne $memoryImage "" }}
+                    <button class="family-memory-item recipe-photo-trigger" type="button"
+                      data-photo="{{ $memoryImage | relURL }}"
+                      data-caption="{{ $memoryCaption }}"
+                      aria-label="Open family memory{{ with $memoryCaption }}: {{ . }}{{ end }}">
+                      <img src="{{ $memoryImage | relURL }}" alt="{{ $memoryCaption | default (printf "Family memory %d" (add $memoryIndex 1)) }}" />
+                      <span class="family-memory-order">{{ printf "%02d" (add $memoryIndex 1) }}</span>
+                      {{ with $memoryCaption }}<span class="family-memory-caption">{{ . }}</span>{{ end }}
+                    </button>
+                  {{ end }}
+                {{ end }}
+              {{ end }}
+            </div>
+          </section>
+        {{ end }}
       </article>
     {{ else }}
       <p>Recipe details could not be loaded.</p>
     {{ end }}
   </main>
+
+  <div class="recipe-photo-lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Recipe photo preview">
+    <div class="recipe-photo-lightbox-card">
+      <button class="recipe-photo-lightbox-close" type="button" aria-label="Close photo preview">×</button>
+      <img src="" alt="" />
+      <div class="recipe-photo-lightbox-caption"></div>
+    </div>
+  </div>
 
   <div id="recipeAddModal" class="recipe-add-modal-backdrop hidden" aria-hidden="true">
     <div class="recipe-add-modal" role="dialog" aria-modal="true" aria-labelledby="recipeAddTitle">
@@ -481,6 +571,40 @@ step-by-step cooking directions.-->
       });
 
       renderIngredientList();
+    })();
+  </script>
+  <script>
+    (function () {
+      const lightbox = document.querySelector('.recipe-photo-lightbox');
+      const image = lightbox.querySelector('img');
+      const caption = lightbox.querySelector('.recipe-photo-lightbox-caption');
+      const closeButton = lightbox.querySelector('.recipe-photo-lightbox-close');
+
+      function closeLightbox() {
+        lightbox.classList.remove('open');
+        lightbox.setAttribute('aria-hidden', 'true');
+      }
+
+      document.querySelectorAll('.recipe-photo-trigger').forEach((trigger) => {
+        trigger.addEventListener('click', () => {
+          image.src = trigger.dataset.photo || '';
+          image.alt = trigger.dataset.caption || 'Recipe photo';
+          caption.textContent = trigger.dataset.caption || '';
+          caption.classList.toggle('visible', Boolean(trigger.dataset.caption));
+          trigger.classList.toggle('open');
+          lightbox.classList.add('open');
+          lightbox.setAttribute('aria-hidden', 'false');
+          closeButton.focus();
+        });
+      });
+
+      closeButton.addEventListener('click', closeLightbox);
+      lightbox.addEventListener('click', (event) => {
+        if (event.target === lightbox) closeLightbox();
+      });
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') closeLightbox();
+      });
     })();
   </script>
   <script>

@@ -113,6 +113,39 @@ Note(s): Alternatively, cook in an air fryer for ~{18 minutes}.
   `425°F`.
 
 The site recognizes `.png`, `.jpg`, `.jpeg`, `.svg`, `.webp`, and `.gif` images.
+
+### Recipe image properties
+
+Recipe-specific supporting images can be declared in the frontmatter:
+
+```markdown
+---
+Title: Hidden Cupcakes
+hidden_cupcakes_00: Grandma Helen Raser’s original handwritten card
+Family Memories: hidden_cupcakes_02 "the back of the card";
+---
+```
+
+- The image key is the lowercase, hyphen-free Recipe Name plus `_00`
+  (underscores replace spaces and hyphens). For example, a recipe titled
+  **Hidden Cupcakes** uses `hidden_cupcakes_00`.
+- `_00` is the title-photo property. When it has enough room, the image appears
+  beside the recipe name and add button and overlaps the title/Note(s) area.
+  On narrow screens, it appears below Note(s). The words after the colon appear
+  in the image caption when the photo is clicked.
+- `Family Memories` creates a gallery at the complete end of the recipe.
+  Separate entries with semicolons. Each entry is an image name followed by an
+  optional quoted caption:
+
+  ```markdown
+  Family Memories: hidden_cupcakes_02 "the back of the card"; hidden_cupcakes_03 "Grandma Helen";
+  ```
+
+- Supporting image files use the same `static/images/recipes/` location and
+  supported extensions as regular recipe images.
+- A title photo only appears when both the `_00` property and matching image
+  file exist. Family Memory entries only appear when their matching image file
+  exists.
 Underscores are also accepted in place of hyphens in image filenames. After
 adding or removing recipe files under either source folder, do these steps
 before committing:

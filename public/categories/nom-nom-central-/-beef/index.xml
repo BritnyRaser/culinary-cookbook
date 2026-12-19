@@ -1,1 +1,50 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Nom Nom Central / Beef on Culinary Cookbook</title><link>https://BritnyRaser.github.io/culinary-cookbook/categories/nom-nom-central-/-beef/</link><description>Recent content in Nom Nom Central / Beef on Culinary Cookbook</description><generator>Hugo</generator><language>en</language><atom:link href="https://BritnyRaser.github.io/culinary-cookbook/categories/nom-nom-central-/-beef/index.xml" rel="self" type="application/rss+xml"/><item><title>Basil, Beef, &amp; Eggplant Stir-Fry</title><link>https://BritnyRaser.github.io/culinary-cookbook/recipes/nom-nom-central/beef/basil_beef_and_eggplant_stirfry/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://BritnyRaser.github.io/culinary-cookbook/recipes/nom-nom-central/beef/basil_beef_and_eggplant_stirfry/</guid><description/></item><item><title>Braised Beef Quesadilla</title><link>https://BritnyRaser.github.io/culinary-cookbook/recipes/nom-nom-central/beef/braised_beef_quesadilla/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://BritnyRaser.github.io/culinary-cookbook/recipes/nom-nom-central/beef/braised_beef_quesadilla/</guid><description/></item><item><title>Lasagna</title><link>https://BritnyRaser.github.io/culinary-cookbook/recipes/nom-nom-central/beef/lasagna/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://BritnyRaser.github.io/culinary-cookbook/recipes/nom-nom-central/beef/lasagna/</guid><description/></item><item><title>Peanut Beef Thai</title><link>https://BritnyRaser.github.io/culinary-cookbook/recipes/nom-nom-central/beef/peanut_beef_thai/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://BritnyRaser.github.io/culinary-cookbook/recipes/nom-nom-central/beef/peanut_beef_thai/</guid><description/></item><item><title>Sloppy Joes BBQ</title><link>https://BritnyRaser.github.io/culinary-cookbook/recipes/nom-nom-central/beef/sloppy_joes_bbq/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://BritnyRaser.github.io/culinary-cookbook/recipes/nom-nom-central/beef/sloppy_joes_bbq/</guid><description/></item></channel></rss>
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>Nom Nom Central / Beef on Culinary Cookbook</title>
+		<link>https://BritnyRaser.github.io/culinary-cookbook/categories/nom-nom-central-/-beef/</link>
+		<description>Recent content in Nom Nom Central / Beef on Culinary Cookbook</description>
+		<generator>Hugo</generator>
+		<language>en</language>
+		
+		
+		
+		
+			<atom:link href="https://BritnyRaser.github.io/culinary-cookbook/categories/nom-nom-central-/-beef/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>Basil, Beef, &amp; Eggplant Stir-Fry</title>
+				<link>https://BritnyRaser.github.io/culinary-cookbook/recipes/nom-nom-central/beef/basil_beef_and_eggplant_stirfry/</link>
+				<pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+				<guid>https://BritnyRaser.github.io/culinary-cookbook/recipes/nom-nom-central/beef/basil_beef_and_eggplant_stirfry/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Braised Beef Quesadilla</title>
+				<link>https://BritnyRaser.github.io/culinary-cookbook/recipes/nom-nom-central/beef/braised_beef_quesadilla/</link>
+				<pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+				<guid>https://BritnyRaser.github.io/culinary-cookbook/recipes/nom-nom-central/beef/braised_beef_quesadilla/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Lasagna</title>
+				<link>https://BritnyRaser.github.io/culinary-cookbook/recipes/nom-nom-central/beef/lasagna/</link>
+				<pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+				<guid>https://BritnyRaser.github.io/culinary-cookbook/recipes/nom-nom-central/beef/lasagna/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Peanut Beef Thai</title>
+				<link>https://BritnyRaser.github.io/culinary-cookbook/recipes/nom-nom-central/beef/peanut_beef_thai/</link>
+				<pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+				<guid>https://BritnyRaser.github.io/culinary-cookbook/recipes/nom-nom-central/beef/peanut_beef_thai/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Sloppy Joes BBQ</title>
+				<link>https://BritnyRaser.github.io/culinary-cookbook/recipes/nom-nom-central/beef/sloppy_joes_bbq/</link>
+				<pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+				<guid>https://BritnyRaser.github.io/culinary-cookbook/recipes/nom-nom-central/beef/sloppy_joes_bbq/</guid>
+				<description></description>
+			</item>
+	</channel>
+</rss>

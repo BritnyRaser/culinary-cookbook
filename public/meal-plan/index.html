@@ -1,40 +1,1791 @@
-<!doctype html><html lang=en><head><meta charset=UTF-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Meal Plan | Culinary Cookbook</title><link rel=stylesheet href=/culinary-cookbook/style.css></head><body><header class="site-header site-header--with-banner" style=background-image:url(/culinary-cookbook/images/website/meal_banner.png)><div class=header-row><a href=https://BritnyRaser.github.io/culinary-cookbook/ class=back-link>&larr; Back to Cookbook</a><div class=mobile-menu><button class=hamburger type=button aria-label="Open menu" aria-expanded=false aria-controls=main-menu>
-<span></span>
-<span></span>
-<span></span></button><nav id=main-menu class=menu-panel aria-label="Main menu"><a href=https://BritnyRaser.github.io/culinary-cookbook/ class=menu-item-link>Home</a><div class=menu-group><div class=menu-item><button class=menu-button type=button aria-expanded=false>
-<span>Category</span>
-<span class=caret>▾</span></button><ul class=sub-menu><li><a href=/culinary-cookbook/categories/bakery/>Bakery</a></li><li><a href=/culinary-cookbook/categories/bright-bites/>Bright Bites</a></li><li><a href=/culinary-cookbook/categories/condiments/>Condiments</a></li><li><a href=/culinary-cookbook/categories/munchies/>Munchies</a></li><li><a href=/culinary-cookbook/categories/mystery-mixers/>Mystery Mixers</a></li><li><a href=/culinary-cookbook/categories/nom-nom-central/>Nom Nom Central</a></li><li><a href=/culinary-cookbook/categories/prospects/>Prospects</a></li><li><a href=/culinary-cookbook/categories/sidekicks/>Sidekicks</a></li><li><a href=/culinary-cookbook/categories/sweet-shack/>Sweet Shack</a></li><li class=menu-category-divider role=separator aria-hidden=true></li><li><a href=/culinary-cookbook/categories/pawlickin-treats/>Pawlickin' Treats</a></li></ul></div></div><a href=/culinary-cookbook/meal-plan/ class=menu-item-link>Meal Plan</a>
-<a href=/culinary-cookbook/grocery-list/ class=menu-item-link>Grocery List</a></nav></div></div></header><style>.meal-plan-page{max-width:1300px;margin:0 auto;padding:0 1rem 2rem;color:#204960}.meal-plan-banner{width:min(100%,980px);margin:0 auto .75rem;border-radius:18px 18px 12px 12px;background:linear-gradient(180deg,#e7d7b8 0%,#d5b68f 100%);border:4px solid rgba(36,80,80,.75);box-shadow:inset 0 0 0 2px rgba(255,255,255,.2),0 10px 30px rgba(48,73,60,8%);text-align:center;padding:1.05rem 1rem 1.25rem;color:#0e5962;font-family:Georgia,times new roman,serif;font-style:italic;font-weight:700;font-size:clamp(2.5rem,5vw,5.2rem);line-height:1;letter-spacing:.04em}.meal-plan-header{display:flex;align-items:center;justify-content:flex-end;margin-bottom:.75rem;width:100%}.meal-plan-action{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;background:linear-gradient(180deg,#0d6a73 0%,#0d5e67 100%);color:#fff;border:none;border-radius:12px;padding:.8rem 1.1rem;font-size:.8rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;cursor:pointer;box-shadow:0 8px 18px rgba(13,94,103,.18)}.meal-plan-action::before{content:"🛒";font-size:1.05rem}.meal-plan-surface{background:rgba(248,243,237,.95);border:1px solid rgba(74,89,96,8%);border-radius:22px;box-shadow:0 12px 28px rgba(15,88,105,8%);overflow-x:auto}.meal-plan-grid{display:grid;grid-template-columns:140px repeat(4,minmax(195px,1fr));min-width:930px}.meal-plan-row{display:contents}.meal-plan-cell{padding:.8rem .75rem;border-right:1px solid rgba(128,113,93,.18);border-bottom:1px solid rgba(128,113,93,.18);background:#efe5d8}.meal-plan-row[data-row-index="0"] .meal-plan-row-label{background:#f3a39f}.meal-plan-row[data-row-index="1"] .meal-plan-row-label{background:#ecb571}.meal-plan-row[data-row-index="2"] .meal-plan-row-label{background:#e7d17d}.meal-plan-row[data-row-index="3"] .meal-plan-row-label{background:#8bbf96}.meal-plan-row[data-row-index="4"] .meal-plan-row-label{background:#86aac8}.meal-plan-row[data-row-index="5"] .meal-plan-row-label{background:#9b8ed6}.meal-plan-row[data-row-index="6"] .meal-plan-row-label{background:#caa0e8}.meal-plan-row[data-row-index="0"] .meal-plan-slot,.meal-plan-row[data-row-index="1"] .meal-plan-slot,.meal-plan-row[data-row-index="2"] .meal-plan-slot,.meal-plan-row[data-row-index="3"] .meal-plan-slot,.meal-plan-row[data-row-index="4"] .meal-plan-slot,.meal-plan-row[data-row-index="5"] .meal-plan-slot,.meal-plan-row[data-row-index="6"] .meal-plan-slot{background:#e7d7bf}.meal-plan-header-cell,.meal-plan-row-label{color:#fff;font-weight:800;letter-spacing:.04em;text-transform:uppercase;font-size:.72rem;display:flex;align-items:center;justify-content:center;text-align:center}.meal-plan-header-cell{min-height:64px;background:linear-gradient(180deg,#0d5f6c 0%,#0c5160 100%);border-right:1px solid rgba(255,255,255,.2);border-bottom:1px solid rgba(255,255,255,.2)}.meal-plan-row-label{min-height:84px}.meal-plan-icon{display:inline-flex;align-items:center;justify-content:center;font-size:1.05rem;margin-right:.42rem}.meal-plan-slot,.meal-plan-mobile-slot{display:flex;flex-direction:column;gap:.7rem;background:#e7d7bf}.meal-slot-add{display:inline-flex;align-items:center;justify-content:center;color:#1d4d5d;background:rgba(255,255,255,.4);border:1px solid rgba(29,77,93,.15);border-radius:10px;min-height:42px;width:100%;padding:.4rem .6rem;font-size:.8rem;font-weight:700;cursor:pointer;text-align:center}.meal-slot-search{display:none;flex-direction:column;gap:.35rem}.meal-slot-search input{width:100%;border:1px solid #cfe8ee;border-radius:10px;background:#fff;color:#173d52;padding:.52rem .65rem;font:inherit;font-size:.8rem;box-sizing:border-box}.meal-suggestions{display:flex;flex-direction:column;gap:.2rem;max-height:160px;overflow-y:auto;border:1px solid #d8edf3;background:#fff;border-radius:10px;padding:.25rem}.meal-suggest-item{border:none;background:#f3fbff;color:#173d52;border-radius:8px;padding:.42rem .5rem;text-align:left;font:inherit;font-size:.76rem;cursor:pointer}.meal-suggest-item:hover{background:#e6f6fb}.meal-items{display:flex;flex-direction:column;gap:.45rem}.meal-item{display:flex;align-items:center;justify-content:space-between;gap:.5rem;padding:.42rem .5rem;border-radius:10px;background:rgba(255,255,255,.6);border:1px solid rgba(29,77,93,.12);color:#12354a}.meal-item-name{font-size:.8rem;font-weight:700;line-height:1.3;word-break:break-word}.meal-item-remove{border:none;background:#dff7f3;color:#0f766e;border-radius:999px;padding:.25rem .5rem;font-size:.68rem;font-weight:700;cursor:pointer}.meal-empty{color:#66808a;font-size:.72rem;font-style:italic}.meal-recipe-options{display:none}.meal-plan-mobile{display:none}.meal-plan-mobile-card{margin-bottom:.85rem;border-radius:16px;overflow:hidden;border:1px solid rgba(41,76,87,.12);background:rgba(255,255,255,.9);box-shadow:0 8px 20px rgba(33,55,64,5%)}.meal-plan-mobile-toggle{width:100%;border:none;background:var(--card-color,#0d5f6c);color:#fff;font-size:1.15rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;padding:1rem;display:flex;align-items:center;justify-content:space-between;cursor:pointer}.meal-plan-mobile-chevron{display:inline-block;transform:rotate(180deg);transition:transform .2s ease;font-size:1.4rem}.meal-plan-mobile-card.is-open .meal-plan-mobile-chevron{transform:rotate(0)}.meal-plan-mobile-body{background:#f9f4ee;padding:.8rem}.meal-plan-mobile-slot{display:grid;grid-template-columns:120px 1fr;align-items:start;gap:.65rem;border:1px solid rgba(66,118,130,.16);border-radius:14px;background:rgba(255,255,255,.7);padding:.7rem .75rem;margin-bottom:.7rem}.meal-plan-mobile-slot:last-child{margin-bottom:0}.meal-plan-mobile-meal{display:flex;align-items:center;gap:.45rem;color:#163f51;font-weight:800;font-size:.9rem;min-height:38px}.meal-plan-mobile-values{display:flex;flex-direction:column;gap:.5rem}.meal-plan-mobile-item{display:flex;justify-content:space-between;align-items:center;gap:.75rem;min-height:38px;padding:.35rem .3rem;border-radius:8px;background:rgba(255,255,255,.5);border:1px solid rgba(29,77,93,8%);color:#173d52}.meal-plan-mobile-item-name{font-size:.82rem;font-weight:700}.meal-plan-mobile-item-remove{border:none;background:0 0;color:#0d5e67;font-weight:800;cursor:pointer}@media(max-width:900px){.meal-plan-header{flex-direction:column;align-items:stretch}.meal-plan-action{width:100%}.meal-plan-surface{display:none}.meal-plan-mobile{display:block}}@media(min-width:901px){.meal-plan-mobile{display:none!important}}</style><section class=meal-plan-page><div class=meal-plan-banner>Meal Plan</div><header class=meal-plan-header><button type=button class=meal-plan-action>Add to Grocery List</button></header><div class=meal-plan-surface aria-label="Meal plan schedule"><div class=meal-plan-grid><div class="meal-plan-cell meal-plan-header-cell">Day</div><div class="meal-plan-cell meal-plan-header-cell"><span class=meal-plan-icon>☕</span> Breakfast</div><div class="meal-plan-cell meal-plan-header-cell"><span class=meal-plan-icon>🥗</span> Lunch</div><div class="meal-plan-cell meal-plan-header-cell"><span class=meal-plan-icon>🍽️</span> Dinner</div><div class="meal-plan-cell meal-plan-header-cell"><span class=meal-plan-icon>🍏</span> Snacks</div><div class=meal-plan-row data-row-index=0><div class="meal-plan-cell meal-plan-row-label">Sunday</div><div class="meal-plan-cell meal-plan-slot" data-slot=Sunday-Breakfast data-day=Sunday data-time=Breakfast><button type=button class=meal-slot-add data-day=Sunday data-time=Breakfast>+ Add Breakfast</button><div class=meal-items aria-live=polite></div></div><div class="meal-plan-cell meal-plan-slot" data-slot=Sunday-Lunch data-day=Sunday data-time=Lunch><button type=button class=meal-slot-add data-day=Sunday data-time=Lunch>+ Add Lunch</button><div class=meal-items aria-live=polite></div></div><div class="meal-plan-cell meal-plan-slot" data-slot=Sunday-Dinner data-day=Sunday data-time=Dinner><button type=button class=meal-slot-add data-day=Sunday data-time=Dinner>+ Add Dinner</button><div class=meal-items aria-live=polite></div></div><div class="meal-plan-cell meal-plan-slot" data-slot=Sunday-Snacks data-day=Sunday data-time=Snacks><button type=button class=meal-slot-add data-day=Sunday data-time=Snacks>+ Add Snacks</button><div class=meal-items aria-live=polite></div></div></div><div class=meal-plan-row data-row-index=1><div class="meal-plan-cell meal-plan-row-label">Monday</div><div class="meal-plan-cell meal-plan-slot" data-slot=Monday-Breakfast data-day=Monday data-time=Breakfast><button type=button class=meal-slot-add data-day=Monday data-time=Breakfast>+ Add Breakfast</button><div class=meal-items aria-live=polite></div></div><div class="meal-plan-cell meal-plan-slot" data-slot=Monday-Lunch data-day=Monday data-time=Lunch><button type=button class=meal-slot-add data-day=Monday data-time=Lunch>+ Add Lunch</button><div class=meal-items aria-live=polite></div></div><div class="meal-plan-cell meal-plan-slot" data-slot=Monday-Dinner data-day=Monday data-time=Dinner><button type=button class=meal-slot-add data-day=Monday data-time=Dinner>+ Add Dinner</button><div class=meal-items aria-live=polite></div></div><div class="meal-plan-cell meal-plan-slot" data-slot=Monday-Snacks data-day=Monday data-time=Snacks><button type=button class=meal-slot-add data-day=Monday data-time=Snacks>+ Add Snacks</button><div class=meal-items aria-live=polite></div></div></div><div class=meal-plan-row data-row-index=2><div class="meal-plan-cell meal-plan-row-label">Tuesday</div><div class="meal-plan-cell meal-plan-slot" data-slot=Tuesday-Breakfast data-day=Tuesday data-time=Breakfast><button type=button class=meal-slot-add data-day=Tuesday data-time=Breakfast>+ Add Breakfast</button><div class=meal-items aria-live=polite></div></div><div class="meal-plan-cell meal-plan-slot" data-slot=Tuesday-Lunch data-day=Tuesday data-time=Lunch><button type=button class=meal-slot-add data-day=Tuesday data-time=Lunch>+ Add Lunch</button><div class=meal-items aria-live=polite></div></div><div class="meal-plan-cell meal-plan-slot" data-slot=Tuesday-Dinner data-day=Tuesday data-time=Dinner><button type=button class=meal-slot-add data-day=Tuesday data-time=Dinner>+ Add Dinner</button><div class=meal-items aria-live=polite></div></div><div class="meal-plan-cell meal-plan-slot" data-slot=Tuesday-Snacks data-day=Tuesday data-time=Snacks><button type=button class=meal-slot-add data-day=Tuesday data-time=Snacks>+ Add Snacks</button><div class=meal-items aria-live=polite></div></div></div><div class=meal-plan-row data-row-index=3><div class="meal-plan-cell meal-plan-row-label">Wednesday</div><div class="meal-plan-cell meal-plan-slot" data-slot=Wednesday-Breakfast data-day=Wednesday data-time=Breakfast><button type=button class=meal-slot-add data-day=Wednesday data-time=Breakfast>+ Add Breakfast</button><div class=meal-items aria-live=polite></div></div><div class="meal-plan-cell meal-plan-slot" data-slot=Wednesday-Lunch data-day=Wednesday data-time=Lunch><button type=button class=meal-slot-add data-day=Wednesday data-time=Lunch>+ Add Lunch</button><div class=meal-items aria-live=polite></div></div><div class="meal-plan-cell meal-plan-slot" data-slot=Wednesday-Dinner data-day=Wednesday data-time=Dinner><button type=button class=meal-slot-add data-day=Wednesday data-time=Dinner>+ Add Dinner</button><div class=meal-items aria-live=polite></div></div><div class="meal-plan-cell meal-plan-slot" data-slot=Wednesday-Snacks data-day=Wednesday data-time=Snacks><button type=button class=meal-slot-add data-day=Wednesday data-time=Snacks>+ Add Snacks</button><div class=meal-items aria-live=polite></div></div></div><div class=meal-plan-row data-row-index=4><div class="meal-plan-cell meal-plan-row-label">Thursday</div><div class="meal-plan-cell meal-plan-slot" data-slot=Thursday-Breakfast data-day=Thursday data-time=Breakfast><button type=button class=meal-slot-add data-day=Thursday data-time=Breakfast>+ Add Breakfast</button><div class=meal-items aria-live=polite></div></div><div class="meal-plan-cell meal-plan-slot" data-slot=Thursday-Lunch data-day=Thursday data-time=Lunch><button type=button class=meal-slot-add data-day=Thursday data-time=Lunch>+ Add Lunch</button><div class=meal-items aria-live=polite></div></div><div class="meal-plan-cell meal-plan-slot" data-slot=Thursday-Dinner data-day=Thursday data-time=Dinner><button type=button class=meal-slot-add data-day=Thursday data-time=Dinner>+ Add Dinner</button><div class=meal-items aria-live=polite></div></div><div class="meal-plan-cell meal-plan-slot" data-slot=Thursday-Snacks data-day=Thursday data-time=Snacks><button type=button class=meal-slot-add data-day=Thursday data-time=Snacks>+ Add Snacks</button><div class=meal-items aria-live=polite></div></div></div><div class=meal-plan-row data-row-index=5><div class="meal-plan-cell meal-plan-row-label">Friday</div><div class="meal-plan-cell meal-plan-slot" data-slot=Friday-Breakfast data-day=Friday data-time=Breakfast><button type=button class=meal-slot-add data-day=Friday data-time=Breakfast>+ Add Breakfast</button><div class=meal-items aria-live=polite></div></div><div class="meal-plan-cell meal-plan-slot" data-slot=Friday-Lunch data-day=Friday data-time=Lunch><button type=button class=meal-slot-add data-day=Friday data-time=Lunch>+ Add Lunch</button><div class=meal-items aria-live=polite></div></div><div class="meal-plan-cell meal-plan-slot" data-slot=Friday-Dinner data-day=Friday data-time=Dinner><button type=button class=meal-slot-add data-day=Friday data-time=Dinner>+ Add Dinner</button><div class=meal-items aria-live=polite></div></div><div class="meal-plan-cell meal-plan-slot" data-slot=Friday-Snacks data-day=Friday data-time=Snacks><button type=button class=meal-slot-add data-day=Friday data-time=Snacks>+ Add Snacks</button><div class=meal-items aria-live=polite></div></div></div><div class=meal-plan-row data-row-index=6><div class="meal-plan-cell meal-plan-row-label">Saturday</div><div class="meal-plan-cell meal-plan-slot" data-slot=Saturday-Breakfast data-day=Saturday data-time=Breakfast><button type=button class=meal-slot-add data-day=Saturday data-time=Breakfast>+ Add Breakfast</button><div class=meal-items aria-live=polite></div></div><div class="meal-plan-cell meal-plan-slot" data-slot=Saturday-Lunch data-day=Saturday data-time=Lunch><button type=button class=meal-slot-add data-day=Saturday data-time=Lunch>+ Add Lunch</button><div class=meal-items aria-live=polite></div></div><div class="meal-plan-cell meal-plan-slot" data-slot=Saturday-Dinner data-day=Saturday data-time=Dinner><button type=button class=meal-slot-add data-day=Saturday data-time=Dinner>+ Add Dinner</button><div class=meal-items aria-live=polite></div></div><div class="meal-plan-cell meal-plan-slot" data-slot=Saturday-Snacks data-day=Saturday data-time=Snacks><button type=button class=meal-slot-add data-day=Saturday data-time=Snacks>+ Add Snacks</button><div class=meal-items aria-live=polite></div></div></div></div></div><div class=meal-plan-mobile aria-label="Meal plan mobile view"></div></section><ul class=meal-recipe-options aria-hidden=true><li data-recipe-title="Aged Eggnog">Aged Eggnog</li><li data-recipe-title="Alfredo Sauce">Alfredo Sauce</li><li data-recipe-title="Basil, Beef, & Eggplant Stir-Fry">Basil, Beef, & Eggplant Stir-Fry</li><li data-recipe-title="Beef Tenderloin with Red Wine Sauce">Beef Tenderloin with Red Wine Sauce</li><li data-recipe-title="Big Mac Sauce">Big Mac Sauce</li><li data-recipe-title="Bloomin' Bread">Bloomin' Bread</li><li data-recipe-title="Bourbon Pork Marinade">Bourbon Pork Marinade</li><li data-recipe-title="Braised Beef Quesadilla">Braised Beef Quesadilla</li><li data-recipe-title="Brazilian Lemonade">Brazilian Lemonade</li><li data-recipe-title="Cheese Ravioli">Cheese Ravioli</li><li data-recipe-title="Cheesy Bacon Squash">Cheesy Bacon Squash</li><li data-recipe-title="Cheesy Nachos">Cheesy Nachos</li><li data-recipe-title=Cheez-Its>Cheez-Its</li><li data-recipe-title="Chex Mix">Chex Mix</li><li data-recipe-title="Chicken Bouillon">Chicken Bouillon</li><li data-recipe-title="Chicken Gnocchi Soup">Chicken Gnocchi Soup</li><li data-recipe-title=Chimichurri>Chimichurri</li><li data-recipe-title="Cinnamon Bites">Cinnamon Bites</li><li data-recipe-title="Clam Chowder">Clam Chowder</li><li data-recipe-title="Cole Slaw">Cole Slaw</li><li data-recipe-title="Cowboy Beans">Cowboy Beans</li><li data-recipe-title="Cranberria Slush">Cranberria Slush</li><li data-recipe-title="Creamy Garlic Mushrooms">Creamy Garlic Mushrooms</li><li data-recipe-title="Dehydrate Bird Feet">Dehydrate Bird Feet</li><li data-recipe-title=Dumplings>Dumplings</li><li data-recipe-title="Egg Smoothie">Egg Smoothie</li><li data-recipe-title="Enoki Mushrooms with Sauce">Enoki Mushrooms with Sauce</li><li data-recipe-title="Fluffy Dumplings">Fluffy Dumplings</li><li data-recipe-title="French Toast">French Toast</li><li data-recipe-title="Fruity Pebbles Rice Krispy Treats">Fruity Pebbles Rice Krispy Treats</li><li data-recipe-title="Garlic Cloud Bread">Garlic Cloud Bread</li><li data-recipe-title="Garlic Parmesan Green Beans">Garlic Parmesan Green Beans</li><li data-recipe-title="Garlic Pesto Mushrooms">Garlic Pesto Mushrooms</li><li data-recipe-title="German Potato Salad">German Potato Salad</li><li data-recipe-title="Grilled PB & J Sandwich">Grilled PB & J Sandwich</li><li data-recipe-title="Hidden Cupcakes">Hidden Cupcakes</li><li data-recipe-title="High Protein Bread">High Protein Bread</li><li data-recipe-title="Jello Beans">Jello Beans</li><li data-recipe-title="Katie's Cheesey Potatoes">Katie's Cheesey Potatoes</li><li data-recipe-title=Lasagna>Lasagna</li><li data-recipe-title="Lemon Poppy Seed Scones">Lemon Poppy Seed Scones</li><li data-recipe-title="Mac & Cheese">Mac & Cheese</li><li data-recipe-title="Mama's Soup">Mama's Soup</li><li data-recipe-title="Marry Me Chicken">Marry Me Chicken</li><li data-recipe-title="Miso Marinade">Miso Marinade</li><li data-recipe-title="Mississippi Pot Roast">Mississippi Pot Roast</li><li data-recipe-title="Mojo Chicken">Mojo Chicken</li><li data-recipe-title="Neopolitan Pizza Dough">Neopolitan Pizza Dough</li><li data-recipe-title="Pakistani Chicken Tikka">Pakistani Chicken Tikka</li><li data-recipe-title="Pan-Seared Trout with Creamy Pesto Sauce">Pan-Seared Trout with Creamy Pesto Sauce</li><li data-recipe-title="Parmesan Garlic Carrot Fries">Parmesan Garlic Carrot Fries</li><li data-recipe-title="Peanut Beef Thai">Peanut Beef Thai</li><li data-recipe-title="Peruvian Chicken Drumsticks with Green Sauce">Peruvian Chicken Drumsticks with Green Sauce</li><li data-recipe-title="Pickled Red Onions">Pickled Red Onions</li><li data-recipe-title="Pizza Dough">Pizza Dough</li><li data-recipe-title="Pork Tenderloin Medallions">Pork Tenderloin Medallions</li><li data-recipe-title="Pumpkin Pie Fluff">Pumpkin Pie Fluff</li><li data-recipe-title="Puppy Chow Mix">Puppy Chow Mix</li><li data-recipe-title=Redeye>Redeye</li><li data-recipe-title=Salsa>Salsa</li><li data-recipe-title="Sloppy Joes BBQ">Sloppy Joes BBQ</li><li data-recipe-title="Southern Banana Pudding">Southern Banana Pudding</li><li data-recipe-title="Spicy Thai Veggie Marinade">Spicy Thai Veggie Marinade</li><li data-recipe-title="Steak Sauce">Steak Sauce</li><li data-recipe-title="Stuffed Mushrooms">Stuffed Mushrooms</li><li data-recipe-title="Surf & Turf Smashburger Tacos">Surf & Turf Smashburger Tacos</li><li data-recipe-title="Teriyaki Chicken Crockpot">Teriyaki Chicken Crockpot</li><li data-recipe-title="Teriyaki Sauce">Teriyaki Sauce</li><li data-recipe-title="Texas Roadhouse Rolls">Texas Roadhouse Rolls</li><li data-recipe-title="Thai Basil Fried Rice">Thai Basil Fried Rice</li><li data-recipe-title=Tiramisu>Tiramisu</li><li data-recipe-title="Toasted Turkey Sandwich">Toasted Turkey Sandwich</li><li data-recipe-title="Tourin Garlic Soup">Tourin Garlic Soup</li><li data-recipe-title="Venison Snack Sticks">Venison Snack Sticks</li><li data-recipe-title="Venison Stew">Venison Stew</li><li data-recipe-title="Wedding Kuchen">Wedding Kuchen</li><li data-recipe-title="Zuppa Toscana Soup">Zuppa Toscana Soup</li></ul><script>(function(){const u="mealPlanState_v1",t=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],n=["Breakfast","Lunch","Dinner","Snacks"],a=Object.fromEntries(t.map(e=>[e,Object.fromEntries(n.map(e=>[e,[]]))])),_={Sunday:"#ef7b74",Monday:"#f1a563",Tuesday:"#e2bb59",Wednesday:"#75b18d",Thursday:"#68aac8",Friday:"#7899d9",Saturday:"#b592d8"};function j(e){const t={Breakfast:"☕",Lunch:"🥗",Dinner:"🍽️",Snacks:"🍏",Extra:"🍏"};return t[e]||"•"}function b(){try{const e=localStorage.getItem(u);if(!e)return structuredClone(a);const s=JSON.parse(e),o=structuredClone(a);return t.forEach(e=>{n.forEach(t=>{o[e][t]=Array.isArray(s?.[e]?.[t])?s[e][t].filter(Boolean):[]})}),o}catch(e){return console.warn("Failed to load meal plan state:",e),structuredClone(a)}}function c(e){try{localStorage.setItem(u,JSON.stringify(e))}catch(e){console.warn("Failed to save meal plan state:",e)}}const v=Array.from(document.querySelectorAll(".meal-recipe-options li")).map(e=>e.dataset.recipeTitle).filter(Boolean).sort((e,t)=>e.localeCompare(t)),e=b(),f=e=>{const t=(e||"").trim().toLowerCase();return t?v.filter(e=>e.toLowerCase().includes(t)).slice(0,8):[]};function o(t){const{day:n,time:s,index:o}=t.dataset;if(!n||!s||o===0[0])return;const i=e[n][s];if(!Array.isArray(i))return;i.splice(Number(o),1),c(e),r(n,s)}function g(e,t,n,s){const i=document.createElement("div");i.className="meal-item",i.innerHTML=`
-            <span class="meal-item-name">${n}</span>
-            <button type="button" class="meal-item-remove" data-day="${e}" data-time="${t}" data-index="${s}">Remove</button>
-          `;const a=i.querySelector(".meal-item-remove");return a&&a.addEventListener("click",e=>{e.preventDefault(),e.stopPropagation(),o(a)}),i}function s(e,t){const n=document.createElement("button");return n.type="button",n.className="meal-slot-add",n.dataset.day=e,n.dataset.time=t,n.textContent=`+ Add ${t.toLowerCase()}`,n.addEventListener("click",e=>{e.stopPropagation();const t=n.closest(".meal-plan-slot");t&&d(t)}),n}function m(e,t){if(!t)return;t.addEventListener("input",t=>{y(e,t.target.value)}),t.addEventListener("blur",n=>{const s=n.relatedTarget;(!s||!e.contains(s))&&(t.value="",i(e))}),t.addEventListener("keydown",n=>{n.key==="Escape"&&(t.value="",i(e))})}function p(e){let t=e.querySelector(".meal-slot-search");if(!t){t=document.createElement("div"),t.className="meal-slot-search";const n=document.createElement("input");n.type="text",n.placeholder="Recipe name",n.setAttribute("aria-label",`Search recipes for ${e.dataset.day} ${e.dataset.time}`),t.appendChild(n);const o=e.querySelector(".meal-items"),s=e.querySelector(".meal-plan-mobile-values");if(o)e.insertBefore(t,o);else if(s){const e=s.querySelector(".meal-slot-add")||null;s.insertBefore(t,e)}else e.appendChild(t);m(e,n)}let n=e.querySelector(".meal-suggestions");if(!n){n=document.createElement("div"),n.className="meal-suggestions",n.hidden=!0;const s=e.querySelector(".meal-items"),t=e.querySelector(".meal-plan-mobile-values");if(s)e.insertBefore(n,s);else if(t){const e=t.querySelector(".meal-slot-add")||null;t.insertBefore(n,e)}else e.appendChild(n)}return{search:t,suggestionBox:n,input:t.querySelector("input")}}function r(t,n){const i=document.querySelectorAll(`[data-slot="${t}-${n}"]`);i.forEach(i=>{const r=i.querySelector(".meal-items"),l=i.querySelector(".meal-slot-add"),d=i.querySelector(".meal-slot-search"),u=i.querySelector(".meal-suggestions"),a=i.querySelector(".meal-plan-mobile-values"),c=e[t][n]||[];if(r&&(r.innerHTML=""),d&&d.remove(),u&&u.remove(),l&&l.remove(),a&&(a.innerHTML=""),c.length){if(r){c.forEach((e,s)=>r.appendChild(g(t,n,e,s)));const e=s(t,n);r.appendChild(e)}else a&&(c.forEach((e,s)=>{const i=document.createElement("div");i.className="meal-plan-mobile-item",i.innerHTML=`
-                    <span class="meal-plan-mobile-item-name">${e}</span>
-                    <button type="button" class="meal-plan-mobile-item-remove meal-item-remove" data-day="${t}" data-time="${n}" data-index="${s}">×</button>
-                  `;const r=i.querySelector(".meal-item-remove");r&&r.addEventListener("click",e=>{e.preventDefault(),e.stopPropagation(),o(r)}),a.appendChild(i)}),a.appendChild(s(t,n)));return}const h=s(t,n);a?a.appendChild(h):i.appendChild(h)})}function l(){t.forEach(e=>{n.forEach(t=>r(e,t))})}function d(e){const{search:s,input:t,suggestionBox:n}=p(e);s&&(s.style.display="flex");const o=e.querySelector(".meal-slot-add");o&&o.remove(),t&&(t.focus(),t.value=""),n&&(n.hidden=!0,n.innerHTML="")}function i(e){const t=e.querySelector(".meal-suggestions"),n=e.querySelector(".meal-slot-search");t&&(t.hidden=!0,t.innerHTML=""),n&&n.remove();const o=e.querySelector(".meal-plan-mobile-values")||e;if(!o.querySelector(".meal-slot-add")){const t=s(e.dataset.day,e.dataset.time);o.appendChild(t)}}function y(t,n){const s=t.querySelector(".meal-suggestions");if(!s)return;const o=f(n);if(s.innerHTML="",!o.length){s.hidden=!0;return}o.forEach(n=>{const o=document.createElement("button");o.type="button",o.className="meal-suggest-item",o.textContent=n,o.addEventListener("click",()=>{const s=t.dataset.day,o=t.dataset.time;e[s][o].push(n),c(e);const a=t.querySelector("input");a&&(a.value=""),i(t),r(s,o)}),s.appendChild(o)}),s.hidden=!1}function h(){document.querySelectorAll(".meal-plan-slot").forEach(e=>{if(e.dataset.bound==="true")return;e.dataset.bound="true";const t=e.querySelector("input"),n=e.querySelector(".meal-slot-add");t&&m(e,t),n&&n.addEventListener("click",t=>{t.stopPropagation(),d(e)});const s=e.querySelectorAll(".meal-item-remove");s.forEach(e=>{if(e.dataset.bound==="true")return;e.dataset.bound="true",e.addEventListener("click",t=>{t.preventDefault(),t.stopPropagation(),o(e)})})})}function w(){const s=document.querySelector(".meal-plan-mobile");if(!s)return;s.innerHTML=t.map((t,s)=>`
-            <div class="meal-plan-mobile-card ${s===0?"is-open":""}" data-day="${t}" style="--card-color: ${_[t]};">
-              <button type="button" class="meal-plan-mobile-toggle" aria-expanded="${s===0}" aria-controls="meal-day-${t}">
-                <span>${t.toUpperCase()}</span>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meal Plan | Culinary Cookbook</title>
+  <link rel="stylesheet" href="/culinary-cookbook/style.css">
+</head>
+<body>
+  
+  
+
+  
+  
+
+  
+    
+      
+      
+      
+        
+      
+    
+  
+
+  
+    
+    
+    
+  
+
+  
+
+  
+    <header class="site-header site-header--with-banner" style="background-image: url('/culinary-cookbook/images/website/meal_banner.png');">
+  
+    <div class="header-row">
+      <a href="https://BritnyRaser.github.io/culinary-cookbook/" class="back-link">&larr; Back to Cookbook</a>
+
+      <div class="mobile-menu">
+        <button class="hamburger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="main-menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+        <nav id="main-menu" class="menu-panel" aria-label="Main menu">
+          <a href="https://BritnyRaser.github.io/culinary-cookbook/" class="menu-item-link">Home</a>
+          <div class="menu-group">
+            <div class="menu-item">
+              <button class="menu-button" type="button" aria-expanded="false">
+                <span>Category</span>
+                <span class="caret">▾</span>
+              </button>
+              <ul class="sub-menu">
+                
+
+
+
+  
+  
+    
+      
+    
+  
+
+  
+  
+    
+      
+    
+  
+
+  
+  
+    
+      
+    
+  
+
+  
+  
+    
+      
+    
+  
+
+  
+  
+    
+      
+    
+  
+
+  
+  
+    
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+  
+
+  
+  
+    
+      
+    
+  
+
+  
+  
+
+  
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    
+      
+    
+  
+
+  
+  
+    
+      
+    
+  
+
+
+  
+  
+  
+    
+  
+  
+
+  
+  
+  
+    
+  
+  
+
+  
+  
+  
+    
+  
+  
+
+  
+  
+  
+    
+  
+  
+
+  
+  
+  
+    
+  
+  
+
+  
+  
+  
+    
+  
+  
+
+  
+  
+  
+    
+  
+  
+
+  
+  
+  
+    
+  
+  
+
+  
+  
+  
+    
+  
+  
+
+  
+  
+  
+    
+  
+  
+
+  
+  
+  
+    
+  
+  
+
+  
+  
+  
+    
+      
+    
+  
+  
+    
+  
+
+  
+  
+  
+    
+  
+  
+
+  
+  
+  
+    
+  
+  
+
+  
+  
+  
+    
+  
+  
+
+  
+  
+  
+    
+  
+  
+
+  
+  
+  
+    
+  
+  
+
+  
+  
+  
+    
+  
+  
+
+  
+  
+  
+    
+  
+  
+
+
+  
+  
+    <li><a href="/culinary-cookbook/categories/bakery/">Bakery</a></li>
+  
+
+  
+  
+    <li><a href="/culinary-cookbook/categories/bright-bites/">Bright Bites</a></li>
+  
+
+  
+  
+    <li><a href="/culinary-cookbook/categories/condiments/">Condiments</a></li>
+  
+
+  
+  
+    <li><a href="/culinary-cookbook/categories/munchies/">Munchies</a></li>
+  
+
+  
+  
+    <li><a href="/culinary-cookbook/categories/mystery-mixers/">Mystery Mixers</a></li>
+  
+
+  
+  
+    <li><a href="/culinary-cookbook/categories/nom-nom-central/">Nom Nom Central</a></li>
+  
+
+  
+  
+
+  
+  
+
+  
+  
+
+  
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    <li><a href="/culinary-cookbook/categories/prospects/">Prospects</a></li>
+  
+
+  
+  
+
+  
+  
+
+  
+  
+
+  
+  
+
+  
+  
+    <li><a href="/culinary-cookbook/categories/sidekicks/">Sidekicks</a></li>
+  
+
+  
+  
+    <li><a href="/culinary-cookbook/categories/sweet-shack/">Sweet Shack</a></li>
+  
+
+
+  <li class="menu-category-divider" role="separator" aria-hidden="true"></li>
+
+
+  
+  
+  
+    
+  
+  
+
+  
+  
+  
+    
+  
+  
+
+  
+  
+  
+    
+  
+  
+
+  
+  
+  
+    
+  
+  
+
+  
+  
+  
+    
+  
+  
+
+  
+  
+  
+    
+  
+  
+
+  
+  
+  
+    
+  
+  
+
+  
+  
+  
+    
+  
+  
+
+  
+  
+  
+    
+  
+  
+
+  
+  
+  
+    
+  
+  
+
+  
+  
+  
+    
+  
+  
+
+  
+  
+  
+    
+      
+    
+  
+  
+    <li><a href="/culinary-cookbook/categories/pawlickin-treats/">Pawlickin&#39; Treats</a></li>
+  
+
+  
+  
+  
+    
+  
+  
+
+  
+  
+  
+    
+  
+  
+
+  
+  
+  
+    
+  
+  
+
+  
+  
+  
+    
+  
+  
+
+  
+  
+  
+    
+  
+  
+
+  
+  
+  
+    
+  
+  
+
+  
+  
+  
+    
+  
+  
+
+
+              </ul>
+            </div>
+          </div>
+
+          <a href="/culinary-cookbook/meal-plan/" class="menu-item-link">Meal Plan</a>
+          <a href="/culinary-cookbook/grocery-list/" class="menu-item-link">Grocery List</a>
+        </nav>
+      </div>
+    </div>
+
+  
+  
+  </header>
+
+  
+  
+  
+    
+    
+    
+      
+    
+  
+
+  
+
+  
+
+  
+    <style>
+      .meal-plan-page {
+        max-width: 1300px;
+        margin: 0 auto;
+        padding: 0 1rem 2rem;
+        color: #204960;
+      }
+      .meal-plan-banner {
+        width: min(100%, 980px);
+        margin: 0 auto 0.75rem;
+        border-radius: 18px 18px 12px 12px;
+        background: linear-gradient(180deg, #e7d7b8 0%, #d5b68f 100%);
+        border: 4px solid rgba(36, 80, 80, 0.75);
+        box-shadow: inset 0 0 0 2px rgba(255,255,255,0.2), 0 10px 30px rgba(48, 73, 60, 0.08);
+        text-align: center;
+        padding: 1.05rem 1rem 1.25rem;
+        color: #0e5962;
+        font-family: Georgia, "Times New Roman", serif;
+        font-style: italic;
+        font-weight: 700;
+        font-size: clamp(2.5rem, 5vw, 5.2rem);
+        line-height: 1;
+        letter-spacing: 0.04em;
+      }
+      .meal-plan-header {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        margin-bottom: 0.75rem;
+        width: 100%;
+      }
+      .meal-plan-action {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        background: linear-gradient(180deg, #0d6a73 0%, #0d5e67 100%);
+        color: #ffffff;
+        border: none;
+        border-radius: 12px;
+        padding: 0.8rem 1.1rem;
+        font-size: 0.8rem;
+        font-weight: 800;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        cursor: pointer;
+        box-shadow: 0 8px 18px rgba(13, 94, 103, 0.18);
+      }
+      .meal-plan-action::before {
+        content: "🛒";
+        font-size: 1.05rem;
+      }
+      .meal-plan-surface {
+        background: rgba(248, 243, 237, 0.95);
+        border: 1px solid rgba(74, 89, 96, 0.08);
+        border-radius: 22px;
+        box-shadow: 0 12px 28px rgba(15,88,105,0.08);
+        overflow-x: auto;
+      }
+      .meal-plan-grid {
+        display: grid;
+        grid-template-columns: 140px repeat(4, minmax(195px, 1fr));
+        min-width: 930px;
+      }
+      .meal-plan-row {
+        display: contents;
+      }
+      .meal-plan-cell {
+        padding: 0.8rem 0.75rem;
+        border-right: 1px solid rgba(128, 113, 93, 0.18);
+        border-bottom: 1px solid rgba(128, 113, 93, 0.18);
+        background: #efe5d8;
+      }
+      .meal-plan-row[data-row-index="0"] .meal-plan-row-label { background: #f3a39f; }
+      .meal-plan-row[data-row-index="1"] .meal-plan-row-label { background: #ecb571; }
+      .meal-plan-row[data-row-index="2"] .meal-plan-row-label { background: #e7d17d; }
+      .meal-plan-row[data-row-index="3"] .meal-plan-row-label { background: #8bbf96; }
+      .meal-plan-row[data-row-index="4"] .meal-plan-row-label { background: #86aac8; }
+      .meal-plan-row[data-row-index="5"] .meal-plan-row-label { background: #9b8ed6; }
+      .meal-plan-row[data-row-index="6"] .meal-plan-row-label { background: #caa0e8; }
+      .meal-plan-row[data-row-index="0"] .meal-plan-slot,
+      .meal-plan-row[data-row-index="1"] .meal-plan-slot,
+      .meal-plan-row[data-row-index="2"] .meal-plan-slot,
+      .meal-plan-row[data-row-index="3"] .meal-plan-slot,
+      .meal-plan-row[data-row-index="4"] .meal-plan-slot,
+      .meal-plan-row[data-row-index="5"] .meal-plan-slot,
+      .meal-plan-row[data-row-index="6"] .meal-plan-slot {
+        background: #e7d7bf;
+      }
+      .meal-plan-header-cell,
+      .meal-plan-row-label {
+        color: #ffffff;
+        font-weight: 800;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        font-size: 0.72rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+      }
+      .meal-plan-header-cell {
+        min-height: 64px;
+        background: linear-gradient(180deg, #0d5f6c 0%, #0c5160 100%);
+        border-right: 1px solid rgba(255,255,255,0.2);
+        border-bottom: 1px solid rgba(255,255,255,0.2);
+      }
+      .meal-plan-row-label {
+        min-height: 84px;
+      }
+      .meal-plan-icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.05rem;
+        margin-right: 0.42rem;
+      }
+      .meal-plan-slot,
+      .meal-plan-mobile-slot {
+        display: flex;
+        flex-direction: column;
+        gap: 0.7rem;
+        background: #e7d7bf;
+      }
+      .meal-slot-add {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        color: #1d4d5d;
+        background: rgba(255,255,255,0.4);
+        border: 1px solid rgba(29, 77, 93, 0.15);
+        border-radius: 10px;
+        min-height: 42px;
+        width: 100%;
+        padding: 0.4rem 0.6rem;
+        font-size: 0.8rem;
+        font-weight: 700;
+        cursor: pointer;
+        text-align: center;
+      }
+      .meal-slot-search {
+        display: none;
+        flex-direction: column;
+        gap: 0.35rem;
+      }
+      .meal-slot-search input {
+        width: 100%;
+        border: 1px solid #cfe8ee;
+        border-radius: 10px;
+        background: #fff;
+        color: #173d52;
+        padding: 0.52rem 0.65rem;
+        font: inherit;
+        font-size: 0.8rem;
+        box-sizing: border-box;
+      }
+      .meal-suggestions {
+        display: flex;
+        flex-direction: column;
+        gap: 0.2rem;
+        max-height: 160px;
+        overflow-y: auto;
+        border: 1px solid #d8edf3;
+        background: #fff;
+        border-radius: 10px;
+        padding: 0.25rem;
+      }
+      .meal-suggest-item {
+        border: none;
+        background: #f3fbff;
+        color: #173d52;
+        border-radius: 8px;
+        padding: 0.42rem 0.5rem;
+        text-align: left;
+        font: inherit;
+        font-size: 0.76rem;
+        cursor: pointer;
+      }
+      .meal-suggest-item:hover {
+        background: #e6f6fb;
+      }
+      .meal-items {
+        display: flex;
+        flex-direction: column;
+        gap: 0.45rem;
+      }
+      .meal-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+        padding: 0.42rem 0.5rem;
+        border-radius: 10px;
+        background: rgba(255,255,255,0.6);
+        border: 1px solid rgba(29, 77, 93, 0.12);
+        color: #12354a;
+      }
+      .meal-item-name {
+        font-size: 0.8rem;
+        font-weight: 700;
+        line-height: 1.3;
+        word-break: break-word;
+      }
+      .meal-item-remove {
+        border: none;
+        background: #dff7f3;
+        color: #0f766e;
+        border-radius: 999px;
+        padding: 0.25rem 0.5rem;
+        font-size: 0.68rem;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .meal-empty {
+        color: #66808a;
+        font-size: 0.72rem;
+        font-style: italic;
+      }
+      .meal-recipe-options {
+        display: none;
+      }
+      .meal-plan-mobile {
+        display: none;
+      }
+      .meal-plan-mobile-card {
+        margin-bottom: 0.85rem;
+        border-radius: 16px;
+        overflow: hidden;
+        border: 1px solid rgba(41, 76, 87, 0.12);
+        background: rgba(255,255,255,0.9);
+        box-shadow: 0 8px 20px rgba(33, 55, 64, 0.05);
+      }
+      .meal-plan-mobile-toggle {
+        width: 100%;
+        border: none;
+        background: var(--card-color, #0d5f6c);
+        color: #ffffff;
+        font-size: 1.15rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        padding: 1rem 1rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        cursor: pointer;
+      }
+      .meal-plan-mobile-chevron {
+        display: inline-block;
+        transform: rotate(180deg);
+        transition: transform 0.2s ease;
+        font-size: 1.4rem;
+      }
+      .meal-plan-mobile-card.is-open .meal-plan-mobile-chevron {
+        transform: rotate(0deg);
+      }
+      .meal-plan-mobile-body {
+        background: #f9f4ee;
+        padding: 0.8rem;
+      }
+      .meal-plan-mobile-slot {
+        display: grid;
+        grid-template-columns: 120px 1fr;
+        align-items: start;
+        gap: 0.65rem;
+        border: 1px solid rgba(66, 118, 130, 0.16);
+        border-radius: 14px;
+        background: rgba(255,255,255,0.7);
+        padding: 0.7rem 0.75rem;
+        margin-bottom: 0.7rem;
+      }
+      .meal-plan-mobile-slot:last-child {
+        margin-bottom: 0;
+      }
+      .meal-plan-mobile-meal {
+        display: flex;
+        align-items: center;
+        gap: 0.45rem;
+        color: #163f51;
+        font-weight: 800;
+        font-size: 0.9rem;
+        min-height: 38px;
+      }
+      .meal-plan-mobile-values {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+      .meal-plan-mobile-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 0.75rem;
+        min-height: 38px;
+        padding: 0.35rem 0.3rem;
+        border-radius: 8px;
+        background: rgba(255,255,255,0.5);
+        border: 1px solid rgba(29, 77, 93, 0.08);
+        color: #173d52;
+      }
+      .meal-plan-mobile-item-name {
+        font-size: 0.82rem;
+        font-weight: 700;
+      }
+      .meal-plan-mobile-item-remove {
+        border: none;
+        background: transparent;
+        color: #0d5e67;
+        font-weight: 800;
+        cursor: pointer;
+      }
+      @media (max-width: 900px) {
+        .meal-plan-header {
+          flex-direction: column;
+          align-items: stretch;
+        }
+        .meal-plan-action {
+          width: 100%;
+        }
+        .meal-plan-surface {
+          display: none;
+        }
+        .meal-plan-mobile {
+          display: block;
+        }
+      }
+      @media (min-width: 901px) {
+        .meal-plan-mobile {
+          display: none !important;
+        }
+      }
+    </style>
+
+    <section class="meal-plan-page">
+      <div class="meal-plan-banner">Meal Plan</div>
+
+      <header class="meal-plan-header">
+        <button type="button" class="meal-plan-action">Add to Grocery List</button>
+      </header>
+
+      <div class="meal-plan-surface" aria-label="Meal plan schedule">
+        <div class="meal-plan-grid">
+          <div class="meal-plan-cell meal-plan-header-cell">Day</div>
+          <div class="meal-plan-cell meal-plan-header-cell"><span class="meal-plan-icon">☕</span> Breakfast</div>
+          <div class="meal-plan-cell meal-plan-header-cell"><span class="meal-plan-icon">🥗</span> Lunch</div>
+          <div class="meal-plan-cell meal-plan-header-cell"><span class="meal-plan-icon">🍽️</span> Dinner</div>
+          <div class="meal-plan-cell meal-plan-header-cell"><span class="meal-plan-icon">🍏</span> Snacks</div>
+
+          
+          
+          
+            <div class="meal-plan-row" data-row-index="0">
+              <div class="meal-plan-cell meal-plan-row-label">Sunday</div>
+              
+                
+                <div class="meal-plan-cell meal-plan-slot" data-slot="Sunday-Breakfast" data-day="Sunday" data-time="Breakfast">
+                  <button type="button" class="meal-slot-add" data-day="Sunday" data-time="Breakfast">+ Add Breakfast</button>
+                  <div class="meal-items" aria-live="polite"></div>
+                </div>
+              
+                
+                <div class="meal-plan-cell meal-plan-slot" data-slot="Sunday-Lunch" data-day="Sunday" data-time="Lunch">
+                  <button type="button" class="meal-slot-add" data-day="Sunday" data-time="Lunch">+ Add Lunch</button>
+                  <div class="meal-items" aria-live="polite"></div>
+                </div>
+              
+                
+                <div class="meal-plan-cell meal-plan-slot" data-slot="Sunday-Dinner" data-day="Sunday" data-time="Dinner">
+                  <button type="button" class="meal-slot-add" data-day="Sunday" data-time="Dinner">+ Add Dinner</button>
+                  <div class="meal-items" aria-live="polite"></div>
+                </div>
+              
+                
+                <div class="meal-plan-cell meal-plan-slot" data-slot="Sunday-Snacks" data-day="Sunday" data-time="Snacks">
+                  <button type="button" class="meal-slot-add" data-day="Sunday" data-time="Snacks">+ Add Snacks</button>
+                  <div class="meal-items" aria-live="polite"></div>
+                </div>
+              
+            </div>
+          
+            <div class="meal-plan-row" data-row-index="1">
+              <div class="meal-plan-cell meal-plan-row-label">Monday</div>
+              
+                
+                <div class="meal-plan-cell meal-plan-slot" data-slot="Monday-Breakfast" data-day="Monday" data-time="Breakfast">
+                  <button type="button" class="meal-slot-add" data-day="Monday" data-time="Breakfast">+ Add Breakfast</button>
+                  <div class="meal-items" aria-live="polite"></div>
+                </div>
+              
+                
+                <div class="meal-plan-cell meal-plan-slot" data-slot="Monday-Lunch" data-day="Monday" data-time="Lunch">
+                  <button type="button" class="meal-slot-add" data-day="Monday" data-time="Lunch">+ Add Lunch</button>
+                  <div class="meal-items" aria-live="polite"></div>
+                </div>
+              
+                
+                <div class="meal-plan-cell meal-plan-slot" data-slot="Monday-Dinner" data-day="Monday" data-time="Dinner">
+                  <button type="button" class="meal-slot-add" data-day="Monday" data-time="Dinner">+ Add Dinner</button>
+                  <div class="meal-items" aria-live="polite"></div>
+                </div>
+              
+                
+                <div class="meal-plan-cell meal-plan-slot" data-slot="Monday-Snacks" data-day="Monday" data-time="Snacks">
+                  <button type="button" class="meal-slot-add" data-day="Monday" data-time="Snacks">+ Add Snacks</button>
+                  <div class="meal-items" aria-live="polite"></div>
+                </div>
+              
+            </div>
+          
+            <div class="meal-plan-row" data-row-index="2">
+              <div class="meal-plan-cell meal-plan-row-label">Tuesday</div>
+              
+                
+                <div class="meal-plan-cell meal-plan-slot" data-slot="Tuesday-Breakfast" data-day="Tuesday" data-time="Breakfast">
+                  <button type="button" class="meal-slot-add" data-day="Tuesday" data-time="Breakfast">+ Add Breakfast</button>
+                  <div class="meal-items" aria-live="polite"></div>
+                </div>
+              
+                
+                <div class="meal-plan-cell meal-plan-slot" data-slot="Tuesday-Lunch" data-day="Tuesday" data-time="Lunch">
+                  <button type="button" class="meal-slot-add" data-day="Tuesday" data-time="Lunch">+ Add Lunch</button>
+                  <div class="meal-items" aria-live="polite"></div>
+                </div>
+              
+                
+                <div class="meal-plan-cell meal-plan-slot" data-slot="Tuesday-Dinner" data-day="Tuesday" data-time="Dinner">
+                  <button type="button" class="meal-slot-add" data-day="Tuesday" data-time="Dinner">+ Add Dinner</button>
+                  <div class="meal-items" aria-live="polite"></div>
+                </div>
+              
+                
+                <div class="meal-plan-cell meal-plan-slot" data-slot="Tuesday-Snacks" data-day="Tuesday" data-time="Snacks">
+                  <button type="button" class="meal-slot-add" data-day="Tuesday" data-time="Snacks">+ Add Snacks</button>
+                  <div class="meal-items" aria-live="polite"></div>
+                </div>
+              
+            </div>
+          
+            <div class="meal-plan-row" data-row-index="3">
+              <div class="meal-plan-cell meal-plan-row-label">Wednesday</div>
+              
+                
+                <div class="meal-plan-cell meal-plan-slot" data-slot="Wednesday-Breakfast" data-day="Wednesday" data-time="Breakfast">
+                  <button type="button" class="meal-slot-add" data-day="Wednesday" data-time="Breakfast">+ Add Breakfast</button>
+                  <div class="meal-items" aria-live="polite"></div>
+                </div>
+              
+                
+                <div class="meal-plan-cell meal-plan-slot" data-slot="Wednesday-Lunch" data-day="Wednesday" data-time="Lunch">
+                  <button type="button" class="meal-slot-add" data-day="Wednesday" data-time="Lunch">+ Add Lunch</button>
+                  <div class="meal-items" aria-live="polite"></div>
+                </div>
+              
+                
+                <div class="meal-plan-cell meal-plan-slot" data-slot="Wednesday-Dinner" data-day="Wednesday" data-time="Dinner">
+                  <button type="button" class="meal-slot-add" data-day="Wednesday" data-time="Dinner">+ Add Dinner</button>
+                  <div class="meal-items" aria-live="polite"></div>
+                </div>
+              
+                
+                <div class="meal-plan-cell meal-plan-slot" data-slot="Wednesday-Snacks" data-day="Wednesday" data-time="Snacks">
+                  <button type="button" class="meal-slot-add" data-day="Wednesday" data-time="Snacks">+ Add Snacks</button>
+                  <div class="meal-items" aria-live="polite"></div>
+                </div>
+              
+            </div>
+          
+            <div class="meal-plan-row" data-row-index="4">
+              <div class="meal-plan-cell meal-plan-row-label">Thursday</div>
+              
+                
+                <div class="meal-plan-cell meal-plan-slot" data-slot="Thursday-Breakfast" data-day="Thursday" data-time="Breakfast">
+                  <button type="button" class="meal-slot-add" data-day="Thursday" data-time="Breakfast">+ Add Breakfast</button>
+                  <div class="meal-items" aria-live="polite"></div>
+                </div>
+              
+                
+                <div class="meal-plan-cell meal-plan-slot" data-slot="Thursday-Lunch" data-day="Thursday" data-time="Lunch">
+                  <button type="button" class="meal-slot-add" data-day="Thursday" data-time="Lunch">+ Add Lunch</button>
+                  <div class="meal-items" aria-live="polite"></div>
+                </div>
+              
+                
+                <div class="meal-plan-cell meal-plan-slot" data-slot="Thursday-Dinner" data-day="Thursday" data-time="Dinner">
+                  <button type="button" class="meal-slot-add" data-day="Thursday" data-time="Dinner">+ Add Dinner</button>
+                  <div class="meal-items" aria-live="polite"></div>
+                </div>
+              
+                
+                <div class="meal-plan-cell meal-plan-slot" data-slot="Thursday-Snacks" data-day="Thursday" data-time="Snacks">
+                  <button type="button" class="meal-slot-add" data-day="Thursday" data-time="Snacks">+ Add Snacks</button>
+                  <div class="meal-items" aria-live="polite"></div>
+                </div>
+              
+            </div>
+          
+            <div class="meal-plan-row" data-row-index="5">
+              <div class="meal-plan-cell meal-plan-row-label">Friday</div>
+              
+                
+                <div class="meal-plan-cell meal-plan-slot" data-slot="Friday-Breakfast" data-day="Friday" data-time="Breakfast">
+                  <button type="button" class="meal-slot-add" data-day="Friday" data-time="Breakfast">+ Add Breakfast</button>
+                  <div class="meal-items" aria-live="polite"></div>
+                </div>
+              
+                
+                <div class="meal-plan-cell meal-plan-slot" data-slot="Friday-Lunch" data-day="Friday" data-time="Lunch">
+                  <button type="button" class="meal-slot-add" data-day="Friday" data-time="Lunch">+ Add Lunch</button>
+                  <div class="meal-items" aria-live="polite"></div>
+                </div>
+              
+                
+                <div class="meal-plan-cell meal-plan-slot" data-slot="Friday-Dinner" data-day="Friday" data-time="Dinner">
+                  <button type="button" class="meal-slot-add" data-day="Friday" data-time="Dinner">+ Add Dinner</button>
+                  <div class="meal-items" aria-live="polite"></div>
+                </div>
+              
+                
+                <div class="meal-plan-cell meal-plan-slot" data-slot="Friday-Snacks" data-day="Friday" data-time="Snacks">
+                  <button type="button" class="meal-slot-add" data-day="Friday" data-time="Snacks">+ Add Snacks</button>
+                  <div class="meal-items" aria-live="polite"></div>
+                </div>
+              
+            </div>
+          
+            <div class="meal-plan-row" data-row-index="6">
+              <div class="meal-plan-cell meal-plan-row-label">Saturday</div>
+              
+                
+                <div class="meal-plan-cell meal-plan-slot" data-slot="Saturday-Breakfast" data-day="Saturday" data-time="Breakfast">
+                  <button type="button" class="meal-slot-add" data-day="Saturday" data-time="Breakfast">+ Add Breakfast</button>
+                  <div class="meal-items" aria-live="polite"></div>
+                </div>
+              
+                
+                <div class="meal-plan-cell meal-plan-slot" data-slot="Saturday-Lunch" data-day="Saturday" data-time="Lunch">
+                  <button type="button" class="meal-slot-add" data-day="Saturday" data-time="Lunch">+ Add Lunch</button>
+                  <div class="meal-items" aria-live="polite"></div>
+                </div>
+              
+                
+                <div class="meal-plan-cell meal-plan-slot" data-slot="Saturday-Dinner" data-day="Saturday" data-time="Dinner">
+                  <button type="button" class="meal-slot-add" data-day="Saturday" data-time="Dinner">+ Add Dinner</button>
+                  <div class="meal-items" aria-live="polite"></div>
+                </div>
+              
+                
+                <div class="meal-plan-cell meal-plan-slot" data-slot="Saturday-Snacks" data-day="Saturday" data-time="Snacks">
+                  <button type="button" class="meal-slot-add" data-day="Saturday" data-time="Snacks">+ Add Snacks</button>
+                  <div class="meal-items" aria-live="polite"></div>
+                </div>
+              
+            </div>
+          
+        </div>
+      </div>
+
+      <div class="meal-plan-mobile" aria-label="Meal plan mobile view"></div>
+    </section>
+
+    <ul class="meal-recipe-options" aria-hidden="true">
+      
+        <li data-recipe-title="Aged Eggnog">Aged Eggnog</li>
+      
+        <li data-recipe-title="Alfredo Sauce">Alfredo Sauce</li>
+      
+        <li data-recipe-title="Basil, Beef, &amp; Eggplant Stir-Fry">Basil, Beef, &amp; Eggplant Stir-Fry</li>
+      
+        <li data-recipe-title="Beef Tenderloin with Red Wine Sauce">Beef Tenderloin with Red Wine Sauce</li>
+      
+        <li data-recipe-title="Big Mac Sauce">Big Mac Sauce</li>
+      
+        <li data-recipe-title="Bloomin&#39; Bread">Bloomin&#39; Bread</li>
+      
+        <li data-recipe-title="Bourbon Pork Marinade">Bourbon Pork Marinade</li>
+      
+        <li data-recipe-title="Braised Beef Quesadilla">Braised Beef Quesadilla</li>
+      
+        <li data-recipe-title="Brazilian Lemonade">Brazilian Lemonade</li>
+      
+        <li data-recipe-title="Cheese Ravioli">Cheese Ravioli</li>
+      
+        <li data-recipe-title="Cheesy Bacon Squash">Cheesy Bacon Squash</li>
+      
+        <li data-recipe-title="Cheesy Nachos">Cheesy Nachos</li>
+      
+        <li data-recipe-title="Cheez-Its">Cheez-Its</li>
+      
+        <li data-recipe-title="Chex Mix">Chex Mix</li>
+      
+        <li data-recipe-title="Chicken Bouillon">Chicken Bouillon</li>
+      
+        <li data-recipe-title="Chicken Gnocchi Soup">Chicken Gnocchi Soup</li>
+      
+        <li data-recipe-title="Chimichurri">Chimichurri</li>
+      
+        <li data-recipe-title="Cinnamon Bites">Cinnamon Bites</li>
+      
+        <li data-recipe-title="Clam Chowder">Clam Chowder</li>
+      
+        <li data-recipe-title="Cole Slaw">Cole Slaw</li>
+      
+        <li data-recipe-title="Cowboy Beans">Cowboy Beans</li>
+      
+        <li data-recipe-title="Cranberria Slush">Cranberria Slush</li>
+      
+        <li data-recipe-title="Creamy Garlic Mushrooms">Creamy Garlic Mushrooms</li>
+      
+        <li data-recipe-title="Dehydrate Bird Feet">Dehydrate Bird Feet</li>
+      
+        <li data-recipe-title="Dumplings">Dumplings</li>
+      
+        <li data-recipe-title="Egg Smoothie">Egg Smoothie</li>
+      
+        <li data-recipe-title="Enoki Mushrooms with Sauce">Enoki Mushrooms with Sauce</li>
+      
+        <li data-recipe-title="Fluffy Dumplings">Fluffy Dumplings</li>
+      
+        <li data-recipe-title="French Toast">French Toast</li>
+      
+        <li data-recipe-title="Fruity Pebbles Rice Krispy Treats">Fruity Pebbles Rice Krispy Treats</li>
+      
+        <li data-recipe-title="Garlic Cloud Bread">Garlic Cloud Bread</li>
+      
+        <li data-recipe-title="Garlic Parmesan Green Beans">Garlic Parmesan Green Beans</li>
+      
+        <li data-recipe-title="Garlic Pesto Mushrooms">Garlic Pesto Mushrooms</li>
+      
+        <li data-recipe-title="German Potato Salad">German Potato Salad</li>
+      
+        <li data-recipe-title="Grilled PB &amp; J Sandwich">Grilled PB &amp; J Sandwich</li>
+      
+        <li data-recipe-title="Hidden Cupcakes">Hidden Cupcakes</li>
+      
+        <li data-recipe-title="High Protein Bread">High Protein Bread</li>
+      
+        <li data-recipe-title="Jello Beans">Jello Beans</li>
+      
+        <li data-recipe-title="Katie&#39;s Cheesey Potatoes">Katie&#39;s Cheesey Potatoes</li>
+      
+        <li data-recipe-title="Lasagna">Lasagna</li>
+      
+        <li data-recipe-title="Lemon Poppy Seed Scones">Lemon Poppy Seed Scones</li>
+      
+        <li data-recipe-title="Mac &amp; Cheese">Mac &amp; Cheese</li>
+      
+        <li data-recipe-title="Mama&#39;s Soup">Mama&#39;s Soup</li>
+      
+        <li data-recipe-title="Marry Me Chicken">Marry Me Chicken</li>
+      
+        <li data-recipe-title="Miso Marinade">Miso Marinade</li>
+      
+        <li data-recipe-title="Mississippi Pot Roast">Mississippi Pot Roast</li>
+      
+        <li data-recipe-title="Mojo Chicken">Mojo Chicken</li>
+      
+        <li data-recipe-title="Neopolitan Pizza Dough">Neopolitan Pizza Dough</li>
+      
+        <li data-recipe-title="Pakistani Chicken Tikka">Pakistani Chicken Tikka</li>
+      
+        <li data-recipe-title="Pan-Seared Trout with Creamy Pesto Sauce">Pan-Seared Trout with Creamy Pesto Sauce</li>
+      
+        <li data-recipe-title="Parmesan Garlic Carrot Fries">Parmesan Garlic Carrot Fries</li>
+      
+        <li data-recipe-title="Peanut Beef Thai">Peanut Beef Thai</li>
+      
+        <li data-recipe-title="Peruvian Chicken Drumsticks with Green Sauce">Peruvian Chicken Drumsticks with Green Sauce</li>
+      
+        <li data-recipe-title="Pickled Red Onions">Pickled Red Onions</li>
+      
+        <li data-recipe-title="Pizza Dough">Pizza Dough</li>
+      
+        <li data-recipe-title="Pork Tenderloin Medallions">Pork Tenderloin Medallions</li>
+      
+        <li data-recipe-title="Pumpkin Pie Fluff">Pumpkin Pie Fluff</li>
+      
+        <li data-recipe-title="Puppy Chow Mix">Puppy Chow Mix</li>
+      
+        <li data-recipe-title="Redeye">Redeye</li>
+      
+        <li data-recipe-title="Salsa">Salsa</li>
+      
+        <li data-recipe-title="Sloppy Joes BBQ">Sloppy Joes BBQ</li>
+      
+        <li data-recipe-title="Southern Banana Pudding">Southern Banana Pudding</li>
+      
+        <li data-recipe-title="Spicy Thai Veggie Marinade">Spicy Thai Veggie Marinade</li>
+      
+        <li data-recipe-title="Steak Sauce">Steak Sauce</li>
+      
+        <li data-recipe-title="Stuffed Mushrooms">Stuffed Mushrooms</li>
+      
+        <li data-recipe-title="Surf &amp; Turf Smashburger Tacos">Surf &amp; Turf Smashburger Tacos</li>
+      
+        <li data-recipe-title="Teriyaki Chicken Crockpot">Teriyaki Chicken Crockpot</li>
+      
+        <li data-recipe-title="Teriyaki Sauce">Teriyaki Sauce</li>
+      
+        <li data-recipe-title="Texas Roadhouse Rolls">Texas Roadhouse Rolls</li>
+      
+        <li data-recipe-title="Thai Basil Fried Rice">Thai Basil Fried Rice</li>
+      
+        <li data-recipe-title="Tiramisu">Tiramisu</li>
+      
+        <li data-recipe-title="Toasted Turkey Sandwich">Toasted Turkey Sandwich</li>
+      
+        <li data-recipe-title="Tourin Garlic Soup">Tourin Garlic Soup</li>
+      
+        <li data-recipe-title="Venison Snack Sticks">Venison Snack Sticks</li>
+      
+        <li data-recipe-title="Venison Stew">Venison Stew</li>
+      
+        <li data-recipe-title="Wedding Kuchen">Wedding Kuchen</li>
+      
+        <li data-recipe-title="Zuppa Toscana Soup">Zuppa Toscana Soup</li>
+      
+    </ul>
+
+    <script>
+      (function () {
+        const STORAGE_KEY = 'mealPlanState_v1';
+        const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+        const mealTimes = ['Breakfast', 'Lunch', 'Dinner', 'Snacks'];
+        const defaultState = Object.fromEntries(days.map((day) => [day, Object.fromEntries(mealTimes.map((time) => [time, []]))]));
+        const themeColors = {
+          Sunday: '#ef7b74',
+          Monday: '#f1a563',
+          Tuesday: '#e2bb59',
+          Wednesday: '#75b18d',
+          Thursday: '#68aac8',
+          Friday: '#7899d9',
+          Saturday: '#b592d8'
+        };
+
+        function getMealIcon(name) {
+          const icons = {
+            Breakfast: '☕',
+            Lunch: '🥗',
+            Dinner: '🍽️',
+            Snacks: '🍏',
+            Extra: '🍏'
+          };
+          return icons[name] || '•';
+        }
+
+        function loadMealPlanState() {
+          try {
+            const raw = localStorage.getItem(STORAGE_KEY);
+            if (!raw) return structuredClone(defaultState);
+            const parsed = JSON.parse(raw);
+            const next = structuredClone(defaultState);
+            days.forEach((day) => {
+              mealTimes.forEach((time) => {
+                next[day][time] = Array.isArray(parsed?.[day]?.[time]) ? parsed[day][time].filter(Boolean) : [];
+              });
+            });
+            return next;
+          } catch (error) {
+            console.warn('Failed to load meal plan state:', error);
+            return structuredClone(defaultState);
+          }
+        }
+
+        function saveMealPlanState(state) {
+          try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          } catch (error) {
+            console.warn('Failed to save meal plan state:', error);
+          }
+        }
+
+        const recipeNames = Array.from(document.querySelectorAll('.meal-recipe-options li'))
+          .map((item) => item.dataset.recipeTitle)
+          .filter(Boolean)
+          .sort((a, b) => a.localeCompare(b));
+
+        const mealPlanState = loadMealPlanState();
+
+        const getMatches = (term) => {
+          const normalized = (term || '').trim().toLowerCase();
+          if (!normalized) return [];
+          return recipeNames.filter((name) => name.toLowerCase().includes(normalized)).slice(0, 8);
+        };
+
+        function removeMealItem(button) {
+          const { day, time, index } = button.dataset;
+          if (!day || !time || index === undefined) return;
+
+          const mealList = mealPlanState[day][time];
+          if (!Array.isArray(mealList)) return;
+
+          mealList.splice(Number(index), 1);
+          saveMealPlanState(mealPlanState);
+          renderSlot(day, time);
+        }
+
+        function renderMealItem(day, time, name, index) {
+          const item = document.createElement('div');
+          item.className = 'meal-item';
+          item.innerHTML = `
+            <span class="meal-item-name">${name}</span>
+            <button type="button" class="meal-item-remove" data-day="${day}" data-time="${time}" data-index="${index}">Remove</button>
+          `;
+
+          const removeButton = item.querySelector('.meal-item-remove');
+          if (removeButton) {
+            removeButton.addEventListener('click', (event) => {
+              event.preventDefault();
+              event.stopPropagation();
+              removeMealItem(removeButton);
+            });
+          }
+
+          return item;
+        }
+
+        function renderAddButton(day, time) {
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.className = 'meal-slot-add';
+          button.dataset.day = day;
+          button.dataset.time = time;
+          button.textContent = `+ Add ${time.toLowerCase()}`;
+          button.addEventListener('click', (event) => {
+            event.stopPropagation();
+            const slot = button.closest('.meal-plan-slot');
+            if (slot) showSearchForSlot(slot);
+          });
+          return button;
+        }
+
+        function bindSearchInput(slot, input) {
+          if (!input) return;
+
+          input.addEventListener('input', (event) => {
+            updateSuggestionsForSlot(slot, event.target.value);
+          });
+
+          input.addEventListener('blur', (event) => {
+            const relatedTarget = event.relatedTarget;
+            if (!relatedTarget || !slot.contains(relatedTarget)) {
+              input.value = '';
+              hideSuggestionsForSlot(slot);
+            }
+          });
+
+          input.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape') {
+              input.value = '';
+              hideSuggestionsForSlot(slot);
+            }
+          });
+        }
+
+        function ensureSearchControls(slot) {
+          let search = slot.querySelector('.meal-slot-search');
+          if (!search) {
+            search = document.createElement('div');
+            search.className = 'meal-slot-search';
+            const input = document.createElement('input');
+            input.type = 'text';
+            input.placeholder = 'Recipe name';
+            input.setAttribute('aria-label', `Search recipes for ${slot.dataset.day} ${slot.dataset.time}`);
+            search.appendChild(input);
+
+            const list = slot.querySelector('.meal-items');
+            const values = slot.querySelector('.meal-plan-mobile-values');
+            if (list) {
+              slot.insertBefore(search, list);
+            } else if (values) {
+              const anchor = values.querySelector('.meal-slot-add') || null;
+              values.insertBefore(search, anchor);
+            } else {
+              slot.appendChild(search);
+            }
+
+            bindSearchInput(slot, input);
+          }
+
+          let suggestionBox = slot.querySelector('.meal-suggestions');
+          if (!suggestionBox) {
+            suggestionBox = document.createElement('div');
+            suggestionBox.className = 'meal-suggestions';
+            suggestionBox.hidden = true;
+
+            const list = slot.querySelector('.meal-items');
+            const values = slot.querySelector('.meal-plan-mobile-values');
+            if (list) {
+              slot.insertBefore(suggestionBox, list);
+            } else if (values) {
+              const anchor = values.querySelector('.meal-slot-add') || null;
+              values.insertBefore(suggestionBox, anchor);
+            } else {
+              slot.appendChild(suggestionBox);
+            }
+          }
+
+          return { search, suggestionBox, input: search.querySelector('input') };
+        }
+
+        function renderSlot(day, time) {
+          const slots = document.querySelectorAll(`[data-slot="${day}-${time}"]`);
+          slots.forEach((slot) => {
+            const list = slot.querySelector('.meal-items');
+            const addButton = slot.querySelector('.meal-slot-add');
+            const search = slot.querySelector('.meal-slot-search');
+            const suggestionBox = slot.querySelector('.meal-suggestions');
+            const values = slot.querySelector('.meal-plan-mobile-values');
+            const items = mealPlanState[day][time] || [];
+
+            if (list) list.innerHTML = '';
+            if (search) search.remove();
+            if (suggestionBox) suggestionBox.remove();
+            if (addButton) addButton.remove();
+            if (values) values.innerHTML = '';
+
+            if (items.length) {
+              if (list) {
+                items.forEach((name, index) => list.appendChild(renderMealItem(day, time, name, index)));
+                const appendButton = renderAddButton(day, time);
+                list.appendChild(appendButton);
+              } else if (values) {
+                items.forEach((name, index) => {
+                  const item = document.createElement('div');
+                  item.className = 'meal-plan-mobile-item';
+                  item.innerHTML = `
+                    <span class="meal-plan-mobile-item-name">${name}</span>
+                    <button type="button" class="meal-plan-mobile-item-remove meal-item-remove" data-day="${day}" data-time="${time}" data-index="${index}">×</button>
+                  `;
+
+                  const removeButton = item.querySelector('.meal-item-remove');
+                  if (removeButton) {
+                    removeButton.addEventListener('click', (event) => {
+                      event.preventDefault();
+                      event.stopPropagation();
+                      removeMealItem(removeButton);
+                    });
+                  }
+
+                  values.appendChild(item);
+                });
+                values.appendChild(renderAddButton(day, time));
+              }
+              return;
+            }
+
+            const newAddButton = renderAddButton(day, time);
+            if (values) {
+              values.appendChild(newAddButton);
+            } else {
+              slot.appendChild(newAddButton);
+            }
+          });
+        }
+
+        function renderAllSlots() {
+          days.forEach((day) => {
+            mealTimes.forEach((time) => renderSlot(day, time));
+          });
+        }
+
+        function showSearchForSlot(slot) {
+          const { search, input, suggestionBox } = ensureSearchControls(slot);
+          if (search) search.style.display = 'flex';
+          const addButton = slot.querySelector('.meal-slot-add');
+          if (addButton) addButton.remove();
+          if (input) {
+            input.focus();
+            input.value = '';
+          }
+          if (suggestionBox) {
+            suggestionBox.hidden = true;
+            suggestionBox.innerHTML = '';
+          }
+        }
+
+        function hideSuggestionsForSlot(slot) {
+          const suggestionBox = slot.querySelector('.meal-suggestions');
+          const search = slot.querySelector('.meal-slot-search');
+          if (suggestionBox) {
+            suggestionBox.hidden = true;
+            suggestionBox.innerHTML = '';
+          }
+          if (search) {
+            search.remove();
+          }
+
+          const values = slot.querySelector('.meal-plan-mobile-values') || slot;
+          if (!values.querySelector('.meal-slot-add')) {
+            const addButton = renderAddButton(slot.dataset.day, slot.dataset.time);
+            values.appendChild(addButton);
+          }
+        }
+
+        function updateSuggestionsForSlot(slot, query) {
+          const suggestionBox = slot.querySelector('.meal-suggestions');
+          if (!suggestionBox) return;
+
+          const matches = getMatches(query);
+          suggestionBox.innerHTML = '';
+
+          if (!matches.length) {
+            suggestionBox.hidden = true;
+            return;
+          }
+
+          matches.forEach((name) => {
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.className = 'meal-suggest-item';
+            button.textContent = name;
+            button.addEventListener('click', () => {
+              const day = slot.dataset.day;
+              const time = slot.dataset.time;
+              mealPlanState[day][time].push(name);
+              saveMealPlanState(mealPlanState);
+              const input = slot.querySelector('input');
+              if (input) input.value = '';
+              hideSuggestionsForSlot(slot);
+              renderSlot(day, time);
+            });
+            suggestionBox.appendChild(button);
+          });
+
+          suggestionBox.hidden = false;
+        }
+
+        function bindSlotInteractions() {
+          document.querySelectorAll('.meal-plan-slot').forEach((slot) => {
+            if (slot.dataset.bound === 'true') return;
+            slot.dataset.bound = 'true';
+
+            const input = slot.querySelector('input');
+            const addButton = slot.querySelector('.meal-slot-add');
+            if (input) {
+              bindSearchInput(slot, input);
+            }
+
+            if (addButton) {
+              addButton.addEventListener('click', (event) => {
+                event.stopPropagation();
+                showSearchForSlot(slot);
+              });
+            }
+
+            const removeButtons = slot.querySelectorAll('.meal-item-remove');
+            removeButtons.forEach((removeButton) => {
+              if (removeButton.dataset.bound === 'true') return;
+              removeButton.dataset.bound = 'true';
+              removeButton.addEventListener('click', (event) => {
+                event.preventDefault();
+                event.stopPropagation();
+                removeMealItem(removeButton);
+              });
+            });
+          });
+        }
+
+        function renderMobileCards() {
+          const container = document.querySelector('.meal-plan-mobile');
+          if (!container) return;
+
+          container.innerHTML = days.map((day, index) => `
+            <div class="meal-plan-mobile-card ${index === 0 ? 'is-open' : ''}" data-day="${day}" style="--card-color: ${themeColors[day]};">
+              <button type="button" class="meal-plan-mobile-toggle" aria-expanded="${index === 0}" aria-controls="meal-day-${day}">
+                <span>${day.toUpperCase()}</span>
                 <span class="meal-plan-mobile-chevron">⌃</span>
               </button>
-              <div id="meal-day-${t}" class="meal-plan-mobile-body" ${s===0?"":"hidden"}>
-                ${n.map(n=>{const s=e[t][n]||[];return`
-                    <div class="meal-plan-mobile-slot meal-plan-slot" data-slot="${t}-${n}" data-day="${t}" data-time="${n}">
+              <div id="meal-day-${day}" class="meal-plan-mobile-body" ${index === 0 ? '' : 'hidden'}>
+                ${mealTimes.map((time) => {
+                  const items = mealPlanState[day][time] || [];
+                  return `
+                    <div class="meal-plan-mobile-slot meal-plan-slot" data-slot="${day}-${time}" data-day="${day}" data-time="${time}">
                       <div class="meal-plan-mobile-meal">
-                        <span class="meal-plan-icon">${j(n)}</span>
-                        <span>${n}</span>
+                        <span class="meal-plan-icon">${getMealIcon(time)}</span>
+                        <span>${time}</span>
                       </div>
                       <div class="meal-plan-mobile-values">
-                        ${s.length?s.map((e,s)=>`
+                        ${items.length ? items.map((name, idx) => `
                           <div class="meal-plan-mobile-item">
-                            <span class="meal-plan-mobile-item-name">${e}</span>
-                            <button type="button" class="meal-plan-mobile-item-remove meal-item-remove" data-day="${t}" data-time="${n}" data-index="${s}">×</button>
+                            <span class="meal-plan-mobile-item-name">${name}</span>
+                            <button type="button" class="meal-plan-mobile-item-remove meal-item-remove" data-day="${day}" data-time="${time}" data-index="${idx}">×</button>
                           </div>
-                        `).join(""):`
-                          <button type="button" class="meal-slot-add" data-day="${t}" data-time="${n}">+ Add ${n.toLowerCase()}</button>
+                        `).join('') : `
+                          <button type="button" class="meal-slot-add" data-day="${day}" data-time="${time}">+ Add ${time.toLowerCase()}</button>
                         `}
                       </div>
                     </div>
-                  `}).join("")}
+                  `;
+                }).join('')}
               </div>
             </div>
-          `).join(""),document.querySelectorAll(".meal-plan-mobile-item-remove").forEach(e=>{if(e.dataset.bound==="true")return;e.dataset.bound="true",e.addEventListener("click",t=>{t.preventDefault(),t.stopPropagation(),o(e)})}),h(),l()}document.addEventListener("click",e=>{const t=e.target.closest(".meal-plan-mobile-toggle");if(t){const e=t.closest(".meal-plan-mobile-card"),s=e.querySelector(".meal-plan-mobile-body"),n=!e.classList.contains("is-open");e.classList.toggle("is-open",n),t.setAttribute("aria-expanded",String(n)),s.hidden=!n;return}e.target.closest(".meal-plan-slot")||document.querySelectorAll(".meal-plan-slot").forEach(i)}),h(),l(),w()})()</script><script>(function(){const n=document.getElementById("recipe-search"),s=document.getElementById("category-search-form"),o=document.querySelector(".category-recipe-grid"),i=Array.from(document.querySelectorAll(".category-filter-btn")),a=Array.from(document.querySelectorAll(".category-card")),r=document.getElementById("no-results");let e=[];const t=e=>{const t=(e||"").toString().replace(/&amp;/gi,"&").replace(/&/g," and ").replace(/[_-]+/g," ").replace(/[^a-z0-9\s]/gi," ").toLowerCase();return t.replace(/\s+/g," ").trim()},d=e=>(e||"").split(",").map(e=>t(e)).filter(Boolean),c=()=>{i.forEach(n=>{const o=t(n.dataset.tag||n.textContent),s=e.includes(o);n.classList.toggle("is-selected",s),n.setAttribute("aria-pressed",String(s))})},l=()=>{const s=t(n.value);let o=0;a.forEach(n=>{const a=t([n.dataset.name,n.dataset.tags,n.dataset.ingredients,n.dataset.categories,n.textContent].join(" ")),r=d(n.dataset.categories||""),c=!s||a.includes(s),l=e.length===0||e.every(e=>r.includes(e)),i=c&&l;n.style.display=i?"":"none",i&&(o+=1)}),r&&(r.hidden=o!==0)};n&&a.length&&(c(),i.forEach(n=>{n.addEventListener("click",()=>{const s=t(n.dataset.tag||n.textContent);if(!s)return;e.includes(s)?e=e.filter(e=>e!==s):e=[...e,s],c(),l()})}),n.addEventListener("input",l),s&&o&&s.addEventListener("submit",e=>{e.preventDefault(),o.scrollIntoView({behavior:"smooth",block:"start"})}))})()</script><script>(function(){const e=document.querySelector(".hamburger"),t=document.querySelector(".menu-panel"),n=document.querySelector(".menu-button"),s=document.querySelector(".sub-menu");e&&t&&(e.addEventListener("click",()=>{const n=t.classList.toggle("open");e.setAttribute("aria-expanded",String(n))}),document.addEventListener("click",n=>{n.target.closest(".mobile-menu")||(t.classList.remove("open"),e.setAttribute("aria-expanded","false"))})),n&&s&&n.addEventListener("click",()=>{const e=s.classList.toggle("open");n.setAttribute("aria-expanded",String(e))})})()</script></body></html>
+          `).join('');
+
+          document.querySelectorAll('.meal-plan-mobile-item-remove').forEach((button) => {
+            if (button.dataset.bound === 'true') return;
+            button.dataset.bound = 'true';
+            button.addEventListener('click', (event) => {
+              event.preventDefault();
+              event.stopPropagation();
+              removeMealItem(button);
+            });
+          });
+
+          bindSlotInteractions();
+          renderAllSlots();
+        }
+
+        document.addEventListener('click', (event) => {
+          const toggle = event.target.closest('.meal-plan-mobile-toggle');
+          if (toggle) {
+            const card = toggle.closest('.meal-plan-mobile-card');
+            const body = card.querySelector('.meal-plan-mobile-body');
+            const open = !card.classList.contains('is-open');
+            card.classList.toggle('is-open', open);
+            toggle.setAttribute('aria-expanded', String(open));
+            body.hidden = !open;
+            return;
+          }
+
+          if (!event.target.closest('.meal-plan-slot')) {
+            document.querySelectorAll('.meal-plan-slot').forEach(hideSuggestionsForSlot);
+          }
+        });
+
+        bindSlotInteractions();
+        renderAllSlots();
+        renderMobileCards();
+      })();
+    </script>
+  
+
+  <script>
+    (function () {
+      const searchInput = document.getElementById('recipe-search');
+      const searchForm = document.getElementById('category-search-form');
+      const recipeResults = document.querySelector('.category-recipe-grid');
+      const filterButtons = Array.from(document.querySelectorAll('.category-filter-btn'));
+      const cards = Array.from(document.querySelectorAll('.category-card'));
+      const noResults = document.getElementById('no-results');
+      let selectedCategories = [];
+
+      const normalizeText = (value) => {
+        const cleaned = (value || '').toString()
+          .replace(/&amp;/gi, '&')
+          .replace(/&/g, ' and ')
+          .replace(/[_-]+/g, ' ')
+          .replace(/[^a-z0-9\s]/gi, ' ')
+          .toLowerCase();
+
+        return cleaned.replace(/\s+/g, ' ').trim();
+      };
+
+      const parseTags = (value) => (value || '')
+        .split(',')
+        .map((tag) => normalizeText(tag))
+        .filter(Boolean);
+
+      const syncFilterButtons = () => {
+        filterButtons.forEach((button) => {
+          const tag = normalizeText(button.dataset.tag || button.textContent);
+          const isSelected = selectedCategories.includes(tag);
+          button.classList.toggle('is-selected', isSelected);
+          button.setAttribute('aria-pressed', String(isSelected));
+        });
+      };
+
+      const filterCards = () => {
+        const query = normalizeText(searchInput.value);
+        let visibleCount = 0;
+
+        cards.forEach((card) => {
+          const searchableText = normalizeText([
+            card.dataset.name,
+            card.dataset.tags,
+            card.dataset.ingredients,
+            card.dataset.categories,
+            card.textContent
+          ].join(' '));
+          const categories = parseTags(card.dataset.categories || '');
+          const matchesQuery = !query || searchableText.includes(query);
+          const matchesCategory = selectedCategories.length === 0 || selectedCategories.every((tag) => categories.includes(tag));
+          const shouldShow = matchesQuery && matchesCategory;
+          card.style.display = shouldShow ? '' : 'none';
+          if (shouldShow) visibleCount += 1;
+        });
+
+        if (noResults) {
+          noResults.hidden = visibleCount !== 0;
+        }
+      };
+
+      if (searchInput && cards.length) {
+        syncFilterButtons();
+
+        filterButtons.forEach((button) => {
+          button.addEventListener('click', () => {
+            const tag = normalizeText(button.dataset.tag || button.textContent);
+            if (!tag) return;
+
+            if (selectedCategories.includes(tag)) {
+              selectedCategories = selectedCategories.filter((item) => item !== tag);
+            } else {
+              selectedCategories = [...selectedCategories, tag];
+            }
+
+            syncFilterButtons();
+            filterCards();
+          });
+        });
+
+        searchInput.addEventListener('input', filterCards);
+        if (searchForm && recipeResults) {
+          searchForm.addEventListener('submit', (event) => {
+            event.preventDefault();
+            recipeResults.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          });
+        }
+      }
+    })();
+  </script>
+  <script>
+    (function () {
+      const hamburger = document.querySelector('.hamburger');
+      const menuPanel = document.querySelector('.menu-panel');
+      const categoryButton = document.querySelector('.menu-button');
+      const categorySubmenu = document.querySelector('.sub-menu');
+
+      if (hamburger && menuPanel) {
+        hamburger.addEventListener('click', () => {
+          const isOpen = menuPanel.classList.toggle('open');
+          hamburger.setAttribute('aria-expanded', String(isOpen));
+        });
+
+        document.addEventListener('click', (event) => {
+          if (!event.target.closest('.mobile-menu')) {
+            menuPanel.classList.remove('open');
+            hamburger.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+
+      if (categoryButton && categorySubmenu) {
+        categoryButton.addEventListener('click', () => {
+          const isOpen = categorySubmenu.classList.toggle('open');
+          categoryButton.setAttribute('aria-expanded', String(isOpen));
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

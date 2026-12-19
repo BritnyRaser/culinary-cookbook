@@ -1222,6 +1222,84 @@ body.home-page-body .category-dial {
   line-height: 1.2;
 }
 
+.recipe-title-with-button {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.recipe-header--with-title-photo {
+  padding-right: 260px;
+}
+
+.title-photo-00 {
+  position: absolute;
+  top: -38px;
+  right: 28px;
+  z-index: 5;
+  width: 210px;
+  height: 132px;
+  padding: 0;
+  overflow: hidden;
+  border: 4px solid #fffdf7;
+  border-radius: 12px;
+  background: #ecdcbf;
+  box-shadow: 0 10px 24px rgba(43, 53, 45, 0.22);
+  cursor: zoom-in;
+}
+
+.title-photo-00 img,
+.title-photo-mobile-button img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.title-photo-caption {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  min-height: 42px;
+  display: flex;
+  align-items: center;
+  padding: 7px 10px;
+  background: linear-gradient(transparent, rgba(38,55,42,0.96) 38%);
+  color: white;
+  font-size: 0.72rem;
+  line-height: 1.25;
+  text-align: left;
+  transform: translateY(100%);
+  transition: transform 180ms ease;
+}
+
+.title-photo-00:hover .title-photo-caption,
+.title-photo-00:focus-visible .title-photo-caption,
+.title-photo-00.open .title-photo-caption,
+.title-photo-mobile-button:hover .title-photo-caption,
+.title-photo-mobile-button:focus-visible .title-photo-caption,
+.title-photo-mobile-button.open .title-photo-caption {
+  transform: translateY(0);
+}
+
+.title-photo-mobile {
+  display: none;
+  margin: 12px 24px 0;
+}
+
+.title-photo-mobile-button {
+  position: relative;
+  width: 100%;
+  height: 180px;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid #e6ded0;
+  border-radius: 12px;
+  background: #ecdcbf;
+  cursor: zoom-in;
+}
+
 .recipe-header-meta {
   display: flex;
   align-items: center;
@@ -1309,6 +1387,147 @@ body.home-page-body .category-dial {
   gap: 1.5rem;
   align-items: start;
   padding: 1.25rem 1.5rem 1.5rem;
+}
+
+.family-memories {
+  margin: 0 24px 24px;
+  padding-top: 18px;
+  border-top: 1px solid #e6ded0;
+}
+
+.family-memories-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.family-memories-heading h3 {
+  margin: 0;
+  color: #26372a;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.55rem;
+}
+
+.family-memories-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.family-memory-item {
+  position: relative;
+  height: 190px;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid #e6ded0;
+  border-radius: 12px;
+  background: #d8c5a1;
+  box-shadow: 0 8px 18px rgba(43,53,45,.08);
+  cursor: zoom-in;
+}
+
+.family-memory-item img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.family-memory-order {
+  position: absolute;
+  top: 9px;
+  left: 9px;
+  min-width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  background: rgba(38,55,42,.88);
+  color: white;
+  font-size: 0.68rem;
+  font-weight: 800;
+}
+
+.family-memory-caption {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  padding: 9px 12px;
+  background: linear-gradient(transparent, rgba(38,55,42,.92) 38%);
+  color: white;
+  font-size: 0.75rem;
+  text-align: left;
+  transform: translateY(100%);
+  transition: transform 180ms ease;
+}
+
+.family-memory-item:hover .family-memory-caption,
+.family-memory-item:focus-visible .family-memory-caption,
+.family-memory-item.open .family-memory-caption {
+  transform: translateY(0);
+}
+
+.recipe-photo-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: none;
+  place-items: center;
+  padding: 28px;
+  background: rgba(18,27,20,.84);
+}
+
+.recipe-photo-lightbox.open {
+  display: grid;
+}
+
+.recipe-photo-lightbox-card {
+  position: relative;
+  width: min(720px, 94vw);
+  overflow: hidden;
+  border-radius: 14px;
+  background: #fffdf7;
+  box-shadow: 0 20px 60px rgba(0,0,0,.35);
+}
+
+.recipe-photo-lightbox-card img {
+  display: block;
+  width: 100%;
+  max-height: 70vh;
+  object-fit: contain;
+  background: #ecdcbf;
+}
+
+.recipe-photo-lightbox-caption {
+  display: none;
+  padding: 10px 14px;
+  background: #355b42;
+  color: white;
+  font-size: 0.82rem;
+}
+
+.recipe-photo-lightbox-caption.visible {
+  display: block;
+}
+
+.recipe-photo-lightbox-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 2;
+  width: 38px;
+  height: 38px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(38,55,42,.92);
+  color: white;
+  font-size: 1.25rem;
+  cursor: pointer;
 }
 
 .recipe-sidebar {
@@ -1841,6 +2060,31 @@ body.home-page-body .category-dial {
 @media (max-width: 768px) {
   .recipe-content {
     grid-template-columns: 1fr;
+  }
+
+  .recipe-header--with-title-photo {
+    padding-right: 1.1rem;
+  }
+
+  .title-photo-00 {
+    display: none;
+  }
+
+  .title-photo-mobile {
+    display: block;
+  }
+
+  .family-memories {
+    margin-right: 0.85rem;
+    margin-left: 0.85rem;
+  }
+
+  .family-memories-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .family-memory-item {
+    height: 220px;
   }
 
   .site-header {

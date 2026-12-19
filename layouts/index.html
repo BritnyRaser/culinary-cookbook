@@ -11,15 +11,15 @@
     {{ $normalized := strings.TrimPrefix "/" . }}
     {{ $paramImage := printf "static/%s" $normalized }}
     {{ if fileExists $paramImage }}
-      <header class="site-header site-header--with-banner" style="background-image: url('{{ $normalized | relURL }}');">
+      <header class="site-header site-header--with-banner site-header--home" style="background-image: url('{{ $normalized | relURL }}');">
     {{ else }}
-      <header class="site-header">
+      <header class="site-header site-header--home">
     {{ end }}
   {{ else }}
-    <header class="site-header">
+    <header class="site-header site-header--home">
   {{ end }}
     <div class="header-row">
-      <h1><a href="{{ .Site.BaseURL }}">{{ .Site.Title }}</a></h1>
+      <a class="home-brand" href="{{ .Site.BaseURL }}">Culinary Cookbook</a>
 
       <div class="mobile-menu">
         <button class="hamburger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="main-menu">
@@ -46,13 +46,36 @@
           <a href="{{ "grocery-list/" | relURL }}" class="menu-item-link">Grocery List</a>
         </nav>
       </div>
-      <!-- banner text removed per request -->
+    </div>
+    <div class="home-hero-copy">
+      <p class="home-hero-eyebrow">A little inspiration for your table</p>
+      <h1>Let’s make something delicious.</h1>
+      <p class="home-hero-intro">Search the cookbook by recipe, ingredient, or craving.</p>
+      <div class="home-hero-actions">
+        <form id="home-search-form" class="home-search" role="search" aria-label="Search recipes">
+          <label class="visually-hidden" for="recipe-search">Search recipes by name, ingredient, tag, or category</label>
+          <div class="home-search-field">
+            <svg aria-hidden="true" viewBox="0 0 24 24" focusable="false">
+              <circle cx="10.8" cy="10.8" r="6.8"></circle>
+              <path d="m16 16 4.5 4.5"></path>
+            </svg>
+            <input id="recipe-search" type="search" placeholder="What are you craving?" />
+            <button type="submit" class="home-search-submit" aria-label="Search recipes">
+              <svg aria-hidden="true" viewBox="0 0 24 24" focusable="false">
+                <path d="M5 12h13"></path>
+                <path d="m13 6 6 6-6 6"></path>
+              </svg>
+            </button>
+          </div>
+        </form>
+        <button id="surprise-me" class="surprise-me-button" type="button">Surprise me <span aria-hidden="true">→</span></button>
+      </div>
     </div>
   </header>
 
   <main class="container home-page">
     <section class="home-section">
-      <h2>Categories</h2>
+      <h2>Browse Categories</h2>
 
       {{ if .Site.Taxonomies.categories }}
         <div class="category-dial-grid">
@@ -111,26 +134,8 @@
       {{ end }}
     </section>
 
-    <section class="home-section recipe-section">
+    <section id="recipe-results" class="home-section recipe-section">
       <h2>Recipes</h2>
-
-      <div class="recipe-controls">
-        <label class="control search-control">
-          <span class="control-label">Search by name</span>
-          <input id="recipe-search" type="text" aria-label="Search recipes by name" placeholder="Search recipes" />
-        </label>
-
-        <div class="control tag-search-control" aria-label="Filter recipes by tags or categories">
-          <div class="tag-filter-layout">
-            <span class="control-label">Filter by tags or categories</span>
-            <div id="tag-search-shell" class="tag-search-shell">
-              <input id="tag-search" type="text" aria-label="Search tags or categories" placeholder="Search tags or categories" />
-            </div>
-            <div id="tag-suggestions" class="tag-suggestions" hidden></div>
-            <div id="selected-tags" class="selected-tags" aria-live="polite"></div>
-          </div>
-        </div>
-      </div>
 
       <div class="recipe-grid home-recipe-grid">
         {{ range where .Site.RegularPages "Section" "recipes" }}
@@ -240,12 +245,11 @@
       }
 
       const searchInput = document.getElementById('recipe-search');
-      const tagSearchInput = document.getElementById('tag-search');
-      const tagSuggestions = document.getElementById('tag-suggestions');
-      const selectedTagsContainer = document.getElementById('selected-tags');
+      const searchForm = document.getElementById('home-search-form');
+      const recipeResults = document.getElementById('recipe-results');
+      const surpriseButton = document.getElementById('surprise-me');
       const cards = Array.from(document.querySelectorAll('.home-recipe-card'));
       const noResults = document.getElementById('no-results');
-      let selectedTags = [];
 
       const normalizeText = (value) => {
         const cleaned = (value || '').toString()
@@ -258,101 +262,19 @@
         return cleaned.replace(/\s+/g, ' ').trim();
       };
 
-      const parseTags = (value) => (value || '')
-        .split(',')
-        .map((tag) => normalizeText(tag))
-        .filter(Boolean);
-
-      const getUniqueTags = () => {
-        const uniqueTags = new Set();
-        cards.forEach((card) => {
-          const combinedTags = [card.dataset.tags || '', card.dataset.categories || '', card.dataset.ingredients || ''].join(',');
-          parseTags(combinedTags).forEach((tag) => uniqueTags.add(tag));
-        });
-        return Array.from(uniqueTags).sort();
-      };
-
-      const renderSelectedTags = () => {
-        selectedTagsContainer.innerHTML = '';
-
-        if (!selectedTags.length) {
-          selectedTagsContainer.style.display = 'none';
-          return;
-        }
-
-        selectedTagsContainer.style.display = 'flex';
-
-        selectedTags.forEach((tag) => {
-          const chip = document.createElement('button');
-          chip.type = 'button';
-          chip.className = 'tag-chip';
-          chip.setAttribute('aria-label', `Remove tag ${tag}`);
-          chip.innerHTML = `${tag} <span aria-hidden="true">×</span>`;
-          chip.addEventListener('click', () => {
-            selectedTags = selectedTags.filter((item) => item !== tag);
-            renderSelectedTags();
-            renderSuggestions();
-            filterCards();
-          });
-          selectedTagsContainer.appendChild(chip);
-        });
-      };
-
-      const renderSuggestions = () => {
-        if (!tagSearchInput || !tagSuggestions) return;
-        const query = normalizeText(tagSearchInput.value);
-        const tagControl = tagSearchInput.closest('.tag-search-control');
-
-        if (!query) {
-          tagSuggestions.hidden = true;
-          tagSuggestions.innerHTML = '';
-          if (tagControl) {
-            tagControl.classList.remove('is-active');
-          }
-          return;
-        }
-
-        if (tagControl) {
-          tagControl.classList.add('is-active');
-        }
-
-        const suggestions = getUniqueTags().filter((tag) => tag.includes(query) && !selectedTags.includes(tag));
-        tagSuggestions.innerHTML = '';
-
-        if (!suggestions.length) {
-          tagSuggestions.hidden = true;
-          return;
-        }
-
-        suggestions.forEach((tag) => {
-          const option = document.createElement('button');
-          option.type = 'button';
-          option.className = 'tag-suggestion';
-          option.textContent = tag;
-          option.addEventListener('click', () => {
-            selectedTags = [...selectedTags, tag];
-            tagSearchInput.value = '';
-            renderSelectedTags();
-            renderSuggestions();
-            filterCards();
-          });
-          tagSuggestions.appendChild(option);
-        });
-
-        tagSuggestions.hidden = false;
-      };
-
       const filterCards = () => {
         const query = normalizeText(searchInput.value);
+        const queryTerms = query.split(/\s+/).filter(Boolean);
         let visibleCount = 0;
 
         cards.forEach((card) => {
-          const nameText = normalizeText(card.dataset.name || card.querySelector('h3 a')?.textContent || '');
-          const cardText = normalizeText(card.textContent || '');
-          const tags = parseTags([card.dataset.tags || '', card.dataset.categories || '', card.dataset.ingredients || ''].join(','));
-          const matchesQuery = !query || nameText.includes(query) || cardText.includes(query);
-          const matchesTag = selectedTags.length === 0 || selectedTags.some((tag) => tags.includes(tag));
-          const shouldShow = matchesQuery && matchesTag;
+          const searchableText = normalizeText([
+            card.dataset.name || '',
+            card.dataset.tags || '',
+            card.dataset.categories || '',
+            card.dataset.ingredients || ''
+          ].join(' '));
+          const shouldShow = queryTerms.every((term) => searchableText.includes(term));
           card.style.display = shouldShow ? '' : 'none';
           if (shouldShow) visibleCount += 1;
         });
@@ -362,16 +284,19 @@
         }
       };
 
-      if (searchInput && tagSearchInput && cards.length) {
-        selectedTagsContainer.style.display = 'none';
-        renderSelectedTags();
+      if (searchInput) {
         searchInput.addEventListener('input', filterCards);
-        tagSearchInput.addEventListener('input', renderSuggestions);
-        tagSearchInput.addEventListener('focus', renderSuggestions);
-        document.addEventListener('click', (event) => {
-          if (!event.target.closest('.tag-suggestion') && !event.target.closest('#tag-search')) {
-            tagSuggestions.hidden = true;
-          }
+        searchForm.addEventListener('submit', (event) => {
+          event.preventDefault();
+          recipeResults.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      }
+
+      if (surpriseButton && cards.length) {
+        surpriseButton.addEventListener('click', () => {
+          const randomIndex = Math.floor(Math.random() * cards.length);
+          const recipeLink = cards[randomIndex].querySelector('h3 a');
+          window.location.assign(recipeLink.href);
         });
       }
     })();

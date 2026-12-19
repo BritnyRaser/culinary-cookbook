@@ -909,6 +909,7 @@ body.category-page-body .site-header--with-banner::before {
 }
 
 body.category-page-body .site-header--with-banner .category-hero-copy {
+  z-index: 81;
   margin: auto auto 0;
   color: #ffffff;
   text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);

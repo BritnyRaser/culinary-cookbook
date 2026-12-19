@@ -8,7 +8,6 @@ Note(s): A classic vintage recipe commonly known today as Black Bottom Cupcakes 
 Preheat the oven to 350°F. Line 24 #muffin cups{} with paper liners or grease them.
 
 Prepare the Filling:
-
 - Beat @Cream Cheese{8 oz}, @Egg{1}, @Egg Yolk{1}, @Sugar{1/3 cup}, and pinch of @Salt together until smooth.
 - Stir in @Chocolate Chips{12 oz}.
 
@@ -18,7 +17,6 @@ Prepare the Cupcake Batter:
 - Pour the wet ingredients into the dry ingredients and stir just until combined.
 
 Fill and bake:
-
 - Divide the Cupcake Batter among the prepared #muffin cups{}.
 - Spoon the Filling over the center of each cupcake.
 - Sprinkle each with @Sugar and chopped @Nuts.

@@ -1333,6 +1333,8 @@ body.home-page-body .category-dial {
 .ingredient-panel {
   background: #edf1e6;
   border-color: #bfdcc7;
+  container-name: ingredients;
+  container-type: inline-size;
 }
 
 .cookware-panel {
@@ -1384,6 +1386,20 @@ body.home-page-body .category-dial {
   font-size: 0.92em;
   font-weight: 400;
   line-height: 1.35;
+}
+
+@container ingredients (min-width: 260px) {
+  .ingredients-list li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: 0.35em;
+  }
+
+  .ingredient-amount {
+    order: -1;
+    display: inline;
+  }
 }
 
 .ingredient-amount-trigger {

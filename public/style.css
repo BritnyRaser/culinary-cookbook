@@ -1187,6 +1187,10 @@ body.home-page-body .category-dial {
   border-radius: 0;
 }
 
+.recipe-hero-image--fallback {
+  background: #edf1e6;
+}
+
 .recipe-header {
   display: flex;
   align-items: center;
@@ -1221,8 +1225,7 @@ body.home-page-body .category-dial {
 .recipe-header-meta {
   display: flex;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 0.5rem;
+  gap: 1rem;
   color: #6c7169;
   font-size: 0.82rem;
   font-weight: 800;
@@ -1231,17 +1234,22 @@ body.home-page-body .category-dial {
 }
 
 .recipe-header-meta span {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
+  display: block;
+  white-space: nowrap;
 }
 
-.recipe-header-meta span + span::before {
-  content: "";
+.recipe-header-meta .recipe-header-dot {
+  display: block;
   width: 5px;
   height: 5px;
+  flex: 0 0 auto;
   border-radius: 50%;
-  background: #d5a04e;
+  background: #355b42;
+}
+
+.recipe-header-meta .recipe-header-servings {
+  padding: 0;
+  border-left: 0;
 }
 
 .recipe-header .add-recipe-button {
@@ -1291,18 +1299,6 @@ body.home-page-body .category-dial {
 
 .recipe-note--end {
   margin: 1.25rem 0 0;
-}
-
-.recipe-chip {
-  display: inline-block;
-  padding: 0.45rem 0.75rem;
-  background: #f3f4f6;
-  border-radius: 999px;
-  color: var(--muted-text);
-  font-size: 0.72rem;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  font-weight: 700;
 }
 
 .recipe-content {
@@ -1355,8 +1351,11 @@ body.home-page-body .category-dial {
 }
 
 .ingredient-name {
-  color: #2563eb;
+  color: #315f78;
   font-weight: 700;
+  padding: 0.08em 0.28em;
+  border-radius: 6px;
+  background: rgba(49, 95, 120, 0.09);
 }
 
 .ingredient-amount-trigger {
@@ -1413,13 +1412,19 @@ body.home-page-body .category-dial {
 }
 
 .cookware-name {
-  color: #b91c1c;
+  color: #9a5547;
   font-weight: 700;
+  padding: 0.08em 0.28em;
+  border-radius: 6px;
+  background: rgba(154, 85, 71, 0.09);
 }
 
 .timer-name {
-  color: #15803d;
+  color: #5d744f;
   font-weight: 700;
+  padding: 0.08em 0.28em;
+  border-radius: 6px;
+  background: rgba(93, 116, 79, 0.10);
 }
 
 .recipe-instructions {

@@ -57,9 +57,11 @@ recipe Markdown.
 Recipe cards use a shared placeholder image when no title-matched recipe
 picture is found. Keep the placeholder at
 `static/images/website/Recipe_Card.png`; the homepage and category recipe cards
-use it automatically. To change the placeholder artwork, replace that file
-while keeping its exact filename and location. A recipe-specific picture in
-`static/images/recipes/` takes precedence over the placeholder.
+use it automatically. Individual recipe pages also use this same placeholder
+when no title-matched recipe picture is found. To change the placeholder
+artwork, replace that file while keeping its exact filename and location. A
+recipe-specific picture in `static/images/recipes/` takes precedence over the
+placeholder.
 
 ### 3. Write the recipe
 
@@ -85,12 +87,14 @@ Note(s): Alternatively, cook in an air fryer for ~{18 minutes}.
 ```
 
 - **Tags** are comma-separated descriptors such as meal type, cuisine, or
-  dietary style. They appear on the recipe and can be used to filter recipes
-  from the homepage. Ingredient names are also included automatically from the
-  recipe steps, so you do not need to repeat ingredients in `Tags`. Tags do not
-  determine the recipe's category.
+  dietary style. They appear in the recipe metadata near Source and can be used
+  to filter recipes from the homepage. Ingredient names are also included
+  automatically from the recipe steps, so you do not need to repeat ingredients
+  in `Tags`. Tags do not determine the recipe's category.
 - **Link** is the source URL. It appears as a Source link on the recipe page,
   making it easy to revisit and credit the original recipe.
+- **Servings** appears below the recipe name beside the category. The category
+  is taken from the recipe's folder, not from `Tags`.
 - **Note(s)** notes are classified by location:
   - Put historical context or factual background in the frontmatter as
     `Note(s): Your historical note or fact`. Examples include origin, family

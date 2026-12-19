@@ -933,35 +933,6 @@ body.home-page-body .recipe-section h2::after {
   transition: transform 220ms ease;
 }
 
-.recipe-image-placeholder {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.55rem;
-  color: var(--accent-color);
-  background:
-    radial-gradient(ellipse at center, var(--surface) 0 24%, transparent 25%),
-    radial-gradient(ellipse at center, var(--border-color) 0 35%, transparent 36%),
-    var(--surface-alt);
-}
-
-.recipe-image-placeholder svg {
-  width: 44px;
-  height: 44px;
-}
-
-.recipe-image-placeholder span {
-  padding: 0.25rem 0.6rem;
-  border-radius: 999px;
-  background: var(--surface);
-  color: var(--muted-text);
-  font-size: 0.72rem;
-  font-weight: 700;
-}
-
 .recipe-shell {
   background: #dfeeff;
   padding: 0;

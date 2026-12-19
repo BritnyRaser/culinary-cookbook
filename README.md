@@ -52,6 +52,15 @@ below, use `static/images/recipes/lemon-herb-chicken.jpg`. The picture is
 matched automatically by title; it does not need to be referenced in the
 recipe Markdown.
 
+### Recipe card placeholder
+
+Recipe cards use a shared placeholder image when no title-matched recipe
+picture is found. Keep the placeholder at
+`static/images/website/Recipe_Card.png`; the homepage and category recipe cards
+use it automatically. To change the placeholder artwork, replace that file
+while keeping its exact filename and location. A recipe-specific picture in
+`static/images/recipes/` takes precedence over the placeholder.
+
 ### 3. Write the recipe
 
 The first line of the Markdown file must be `---`. Put metadata between the

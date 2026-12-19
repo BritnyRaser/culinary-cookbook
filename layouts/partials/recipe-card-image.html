@@ -1,7 +1,6 @@
 {{ $page := . }}
 {{ $title := $page.Title }}
 {{ $imagePath := "" }}
-{{ $imageClass := "recipe-image" }}
 {{ $slug := lower $title | urlize }}
 {{ $slugUnderscore := replace $slug "-" "_" }}
 {{ $extensions := slice "png" "jpg" "jpeg" "svg" "webp" "gif" }}
@@ -20,44 +19,9 @@
   {{ end }}
 {{ end }}
 
-{{ if eq $imagePath "" }}
-  {{ $fallbackCategories := slice }}
-  {{ with $page.Params.categories }}
-    {{ range . }}
-      {{ $categoryParts := split . " / " }}
-      {{ $lastIndex := sub (len $categoryParts) 1 }}
-      {{ $fallbackCategories = $fallbackCategories | append (index $categoryParts $lastIndex) }}
-      {{ if gt $lastIndex 0 }}
-        {{ $fallbackCategories = $fallbackCategories | append (index $categoryParts 0) }}
-      {{ end }}
-    {{ end }}
-  {{ end }}
-
-  {{ range (uniq $fallbackCategories) }}
-    {{ if eq $imagePath "" }}
-      {{ $categorySlug := lower . | urlize }}
-      {{ $categorySlugUnderscore := replace $categorySlug "-" "_" }}
-      {{ $categoryCandidates := slice }}
-      {{ range $extensions }}
-        {{ $categoryCandidates = $categoryCandidates | append (printf "static/images/website/%s.%s" $categorySlug .) }}
-      {{ end }}
-      {{ range $extensions }}
-        {{ $categoryCandidates = $categoryCandidates | append (printf "static/images/website/%s.%s" $categorySlugUnderscore .) }}
-      {{ end }}
-
-      {{ range $categoryCandidates }}
-        {{ if and (eq $imagePath "") (fileExists .) }}
-          {{ $imagePath = printf "images/website/%s" (replace . "static/images/website/" "") }}
-          {{ $imageClass = "recipe-image recipe-image--category-fallback" }}
-        {{ end }}
-      {{ end }}
-    {{ end }}
-  {{ end }}
-{{ end }}
-
 <a href="{{ $page.RelPermalink }}" class="recipe-image-link" aria-label="View {{ $title }}">
   {{ with $imagePath }}
-    <img src="{{ . | relURL }}" alt="" class="{{ $imageClass }}">
+    <img src="{{ . | relURL }}" alt="" class="recipe-image">
   {{ else }}
     <span class="recipe-image-placeholder" aria-hidden="true">
       <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2">

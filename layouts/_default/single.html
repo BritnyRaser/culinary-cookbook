@@ -131,26 +131,26 @@ step-by-step cooking directions.-->
             {{ if $recipe.ingredients }}
               <section class="panel ingredient-panel">
                 <h3>Ingredients</h3>
-                <ol class="ingredients-list">
+                <ul class="ingredients-list">
                   {{ range sort $recipe.ingredients "name" }}
                     <li>
                       <span class="ingredient-name">{{ .name }}</span>
                       {{ with .quantity }}
                         {{- if eq .value.type "text" -}}
-                          — {{ .value.value }}
+                          <span class="ingredient-amount">{{ .value.value }}</span>
                         {{- else if eq .value.type "number" -}}
                           {{- with .value.value -}}
                             {{- if .value -}}
-                              — {{ .value }}
+                              <span class="ingredient-amount">{{ .value }}</span>
                             {{- else -}}
-                              — {{ printf "%v" . }}
+                              <span class="ingredient-amount">{{ printf "%v" . }}</span>
                             {{- end -}}
                           {{- end -}}
                         {{- end -}}
                       {{ end }}
                     </li>
                   {{ end }}
-                </ol>
+                </ul>
               </section>
             {{ end }}
 

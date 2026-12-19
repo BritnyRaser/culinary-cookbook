@@ -1604,6 +1604,9 @@
             <article class="recipe-card category-card" data-name="{{ $recipeTitle }}" data-tags="{{ $recipeTags }}" data-categories="{{ $recipeCategoryNames }}" data-ingredients="{{ $ingredientTags }}">
               {{ partial "recipe-card-image.html" . }}
               <h3><a href="{{ .RelPermalink }}">{{ $recipeTitle }}</a></h3>
+              {{ with $recipeTags }}
+                <p class="recipe-meta">{{ $recipeTags }}</p>
+              {{ end }}
             </article>
           {{ end }}
         </div>

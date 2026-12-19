@@ -58,6 +58,20 @@ step-by-step cooking directions.-->
   {{ with $recipe.metadata.map.Servings }}{{ $servings = . }}{{ else }}{{ with $recipe.metadata.map.servings }}{{ $servings = . }}{{ end }}{{ end }}
   {{ $noteText := "" }}
   {{ with $recipe.metadata.map.Note }}{{ $noteText = . }}{{ else }}{{ with $recipe.metadata.map.note }}{{ $noteText = . }}{{ end }}{{ end }}
+  {{ $explicitTags := "" }}
+  {{ with $recipe.metadata.map.Tags }}{{ $explicitTags = . }}{{ else }}{{ with $recipe.metadata.map.tags }}{{ $explicitTags = . }}{{ end }}{{ end }}
+  {{ $displayTags := slice }}
+  {{ range .Params.categories }}
+    {{ range split . " / " }}
+      {{ $displayTags = $displayTags | append (strings.TrimSpace .) }}
+    {{ end }}
+  {{ end }}
+  {{ range split $explicitTags "," }}
+    {{ $tagName := strings.TrimSpace . }}
+    {{ if ne $tagName "" }}{{ $displayTags = $displayTags | append $tagName }}{{ end }}
+  {{ end }}
+  {{ $displayTags = uniq $displayTags }}
+  {{ $displayTagsText := delimit $displayTags ", " }}
   {{ $sourcePath := replace .File.Path "\\" "/" }}
   {{ $sourceText := readFile $sourcePath }}
   {{ if eq $sourceText "" }}
@@ -239,12 +253,8 @@ step-by-step cooking directions.-->
             {{ end }}
 
             <div class="recipe-meta-row">
-              {{ with $recipe.metadata.map.Tags }}
+              {{ with $displayTagsText }}
                 <div><strong>Tags:</strong> {{ . }}</div>
-              {{ else }}
-                {{ with $recipe.metadata.map.tags }}
-                  <div><strong>Tags:</strong> {{ . }}</div>
-                {{ end }}
               {{ end }}
               {{ with $recipe.metadata.map.Link }}
                 <div><strong>Source:</strong> <a href="{{ . }}" target="_blank" rel="noopener noreferrer">{{ . }}</a></div>

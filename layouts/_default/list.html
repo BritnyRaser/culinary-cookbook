@@ -1591,6 +1591,20 @@
             {{ end }}
             {{ $recipeCategories = uniq $recipeCategories }}
             {{ $recipeCategoryNames := delimit $recipeCategories ", " }}
+            {{ $displayTags := slice }}
+            {{ range .Params.categories }}
+              {{ range split . " / " }}
+                {{ $displayTagName := strings.TrimSpace . }}
+                {{ if ne $displayTagName "" }}{{ $displayTags = $displayTags | append $displayTagName }}{{ end }}
+              {{ end }}
+            {{ end }}
+            {{ range $recipeCategories }}{{ $displayTags = $displayTags | append . }}{{ end }}
+            {{ range split $recipeTags "," }}
+              {{ $tagName := strings.TrimSpace . }}
+              {{ if ne $tagName "" }}{{ $displayTags = $displayTags | append $tagName }}{{ end }}
+            {{ end }}
+            {{ $displayTags = uniq $displayTags }}
+            {{ $displayTagsText := delimit $displayTags ", " }}
             {{ $ingredientNames := slice }}
             {{ with $recipeData.ingredients }}
               {{ range . }}
@@ -1601,11 +1615,11 @@
             {{ end }}
             {{ $ingredientTags := delimit $ingredientNames ", " }}
 
-            <article class="recipe-card category-card" data-name="{{ $recipeTitle }}" data-tags="{{ $recipeTags }}" data-categories="{{ $recipeCategoryNames }}" data-ingredients="{{ $ingredientTags }}">
+            <article class="recipe-card category-card" data-name="{{ $recipeTitle }}" data-tags="{{ $displayTagsText }}" data-categories="{{ $recipeCategoryNames }}" data-ingredients="{{ $ingredientTags }}">
               {{ partial "recipe-card-image.html" . }}
               <h3><a href="{{ .RelPermalink }}">{{ $recipeTitle }}</a></h3>
-              {{ with $recipeTags }}
-                <p class="recipe-meta">{{ $recipeTags }}</p>
+              {{ with $displayTagsText }}
+                <p class="recipe-meta">{{ $displayTagsText }}</p>
               {{ end }}
             </article>
           {{ end }}

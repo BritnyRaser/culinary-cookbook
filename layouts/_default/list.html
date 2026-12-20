@@ -1308,17 +1308,249 @@
         .grocery-item { gap: 0.45rem; }
         .item-actions { gap: 0.25rem; }
       }
+
+      .grocery-page {
+        max-width: 980px;
+        padding-top: 1.7rem;
+        color: #243d4a;
+      }
+      .grocery-header {
+        align-items: flex-end;
+        margin-bottom: 1.1rem;
+      }
+      .grocery-heading h1 {
+        color: #173e4c;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(2.25rem, 5vw, 3.8rem);
+        line-height: 1;
+        letter-spacing: -0.035em;
+      }
+      .grocery-eyebrow {
+        margin: 0 0 0.35rem;
+        color: #6f8b7c;
+        font-size: 0.72rem;
+        font-weight: 800;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+      }
+      .grocery-progress {
+        min-width: 240px;
+        max-width: 280px;
+      }
+      .grocery-progress-copy {
+        display: flex;
+        justify-content: space-between;
+        gap: 1rem;
+        margin-bottom: 0.45rem;
+        color: #668187;
+        font-size: 0.78rem;
+        font-weight: 750;
+      }
+      .grocery-progress-copy strong {
+        color: #1b6b73;
+      }
+      .grocery-progress-track {
+        height: 7px;
+        overflow: hidden;
+        border-radius: 999px;
+        background: #e8ede8;
+      }
+      .grocery-progress-bar {
+        width: 0;
+        height: 100%;
+        border-radius: inherit;
+        background: linear-gradient(90deg, #6d9f86, #1b6b73);
+        transition: width 0.25s ease;
+      }
+      .grocery-section {
+        background: #fffdfa;
+        border: 1px solid #e5e9e4;
+        border-radius: 20px;
+        padding: 1rem;
+        box-shadow: 0 18px 45px rgba(48,67,58,0.07);
+      }
+      .section-header {
+        margin-bottom: 0.85rem;
+      }
+      .section-header h2 {
+        color: #173e4c;
+        font-size: 1.05rem;
+      }
+      .grocery-toolbar {
+        display: flex;
+        align-items: center;
+        gap: 0.65rem;
+        margin-bottom: 0.85rem;
+      }
+      .grocery-search {
+        flex: 1;
+        min-width: 0;
+        height: 44px;
+        border: 1px solid #dce7e3;
+        border-radius: 999px;
+        background: #fff;
+        color: #173d52;
+        padding: 0.65rem 1rem;
+        font: inherit;
+        outline: none;
+      }
+      .grocery-search:focus {
+        border-color: #83aaa2;
+        box-shadow: 0 0 0 3px rgba(27,107,115,0.08);
+      }
+      .clear-checked-button,
+      .add-item-button {
+        min-height: 44px;
+        border-radius: 999px;
+        padding: 0.65rem 0.9rem;
+        font-size: 0.75rem;
+        font-weight: 800;
+        white-space: nowrap;
+      }
+      .clear-checked-button {
+        border: 1px solid #dce7e3;
+        background: #f7faf8;
+        color: #668187;
+        cursor: pointer;
+      }
+      .add-item-button {
+        background: #1b6b73;
+        box-shadow: 0 8px 18px rgba(27,107,115,0.14);
+      }
+      .grocery-grid {
+        gap: 0.55rem;
+      }
+      .grocery-item {
+        border: 1px solid #edf0ec;
+        border-radius: 14px;
+        background: #fff;
+        padding: 0.7rem 0.75rem;
+      }
+      .grocery-item:hover {
+        border-color: #d8e4df;
+        box-shadow: 0 8px 20px rgba(48,67,58,0.06);
+      }
+      .grocery-item.is-checked {
+        background: #f6f8f5;
+        border-color: #e6ebe6;
+        opacity: 0.68;
+      }
+      .drag-handle {
+        color: #a1aaa5;
+      }
+      .item-name {
+        color: #243d4a;
+      }
+      .item-amount {
+        color: #7a8d8a;
+        background: #f1f5f2;
+        border-radius: 999px;
+        padding: 0.25rem 0.48rem;
+      }
+      .check-toggle {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        background: #fff;
+        border: 1.5px solid #b9c9c3;
+      }
+      .grocery-item.is-checked .check-toggle {
+        background: #1b6b73;
+        border-color: #1b6b73;
+      }
+      .edit-toggle,
+      .remove-toggle,
+      .undo-toggle,
+      .save-toggle,
+      .cancel-toggle {
+        border: 1px solid #e2e8e4;
+        background: #f7faf8;
+        color: #55717a;
+        border-radius: 9px;
+      }
+      .add-form {
+        background: #f7faf8;
+        border: 1px solid #e3e9e5;
+        border-radius: 14px;
+      }
+      .add-form input[type="text"],
+      .add-form select {
+        height: 38px;
+        border-color: #dce7e3;
+      }
+      @media (max-width: 640px) {
+        .grocery-header {
+          align-items: stretch;
+        }
+        .grocery-progress {
+          max-width: none;
+          min-width: 0;
+        }
+        .grocery-toolbar {
+          display: grid;
+          grid-template-columns: 1fr 44px;
+        }
+        .grocery-search {
+          grid-column: 1;
+          grid-row: 1;
+        }
+        .grocery-toolbar .add-item-button {
+          grid-column: 2;
+          grid-row: 1;
+        }
+        .clear-checked-button {
+          grid-column: 1 / -1;
+          grid-row: 2;
+          width: 100%;
+        }
+        .add-item-button {
+          width: 44px;
+          overflow: hidden;
+          padding-inline: 0;
+          font-size: 0;
+        }
+        .add-item-button::after {
+          content: "+";
+          font-size: 1.25rem;
+        }
+        .grocery-item {
+          align-items: flex-start;
+          flex-wrap: wrap;
+        }
+        .item-content {
+          flex-basis: calc(100% - 84px);
+        }
+        .item-actions {
+          margin-left: auto;
+        }
+      }
     </style>
 
     <section class="grocery-page">
       <header class="grocery-header">
-        <h1>Grocery List</h1>
-        <div class="grocery-badge">Drag to reorder</div>
+        <div class="grocery-heading">
+          <p class="grocery-eyebrow">Shopping week</p>
+          <h1>Grocery List</h1>
+        </div>
+        <div class="grocery-progress" aria-label="Grocery progress">
+          <div class="grocery-progress-copy">
+            <strong id="grocery-progress-count">0 of 0 items</strong>
+            <span id="grocery-progress-percent">0%</span>
+          </div>
+          <div class="grocery-progress-track">
+            <div class="grocery-progress-bar" id="grocery-progress-bar"></div>
+          </div>
+        </div>
       </header>
 
       <div class="grocery-sections">
         <section class="grocery-section">
-          <div class="section-header"><h2>Ingredients</h2><button class="add-item-button" type="button">Add</button></div>
+          <div class="section-header"><h2>Ingredients</h2></div>
+          <div class="grocery-toolbar">
+            <input class="grocery-search" type="search" placeholder="Search your list" aria-label="Search grocery items">
+            <button class="clear-checked-button" type="button">Clear checked</button>
+            <button class="add-item-button" type="button">Add item</button>
+          </div>
           <div class="grocery-grid" data-grid="all"></div>
           <form class="add-form" data-form="all">
             <label>Ingredient<input type="text" name="name" placeholder="e.g. Spinach" required></label>
@@ -1383,6 +1615,20 @@
       let itemIdsChanged = false;
       let draggedArticle = null;
       let dragPointerId = null;
+      let grocerySearchTerm = '';
+
+      function updateGroceryProgress() {
+        const items = getOrderedItems();
+        const checked = items.filter(({ item }) => item.checked).length;
+        const total = items.length;
+        const percent = total ? Math.round((checked / total) * 100) : 0;
+        const count = document.getElementById('grocery-progress-count');
+        const percentText = document.getElementById('grocery-progress-percent');
+        const bar = document.getElementById('grocery-progress-bar');
+        if (count) count.textContent = `${checked} of ${total} items`;
+        if (percentText) percentText.textContent = `${percent}%`;
+        if (bar) bar.style.width = `${percent}%`;
+      }
 
       function createItemId(usedIds) {
         let id;
@@ -1460,15 +1706,20 @@
           itemIdsChanged = false;
         }
 
-        if (!items.length) {
+        const visibleItems = grocerySearchTerm
+          ? items.filter(({ item }) => item.name.toLowerCase().includes(grocerySearchTerm))
+          : items;
+
+        if (!visibleItems.length) {
           const empty = document.createElement('div');
           empty.className = 'empty-state';
-          empty.textContent = 'No items yet';
+          empty.textContent = items.length ? 'No items match your search.' : 'No items yet';
           grid.appendChild(empty);
+          updateGroceryProgress();
           return;
         }
 
-        items.forEach(({ item, section }) => {
+        visibleItems.forEach(({ item, section }) => {
           const article = document.createElement('article');
           article.className = 'grocery-item';
           article.dataset.itemId = item._groceryId;
@@ -1539,12 +1790,14 @@
             item.checked = !item.checked;
             if (item.checked) article.classList.add('is-checked'); else article.classList.remove('is-checked');
             saveState();
+            updateGroceryProgress();
           });
 
           undoToggle.addEventListener('click', () => {
             item.checked = false;
             article.classList.remove('is-checked');
             saveState();
+            updateGroceryProgress();
           });
 
           editToggle.addEventListener('click', () => {
@@ -1582,10 +1835,12 @@
               console.warn('Failed to save grocery order:', e);
             }
             renderSection();
+            updateGroceryProgress();
           });
 
           grid.appendChild(article);
         });
+        updateGroceryProgress();
       }
 
       function renderAllSections() {
@@ -1625,7 +1880,33 @@
           renderSection();
         });
       });
-      renderAllSections();
+
+      const grocerySearch = document.querySelector('.grocery-search');
+      if (grocerySearch) {
+        grocerySearch.addEventListener('input', () => {
+          grocerySearchTerm = grocerySearch.value.trim().toLowerCase();
+          renderSection();
+        });
+      }
+
+      const clearCheckedButton = document.querySelector('.clear-checked-button');
+      if (clearCheckedButton) {
+        clearCheckedButton.addEventListener('click', () => {
+          sectionOrder.forEach((section) => {
+            groceryState[section] = (groceryState[section] || []).filter((item) => !item.checked);
+          });
+          const remainingIds = new Set(getOrderedItems().map(({ item }) => item._groceryId));
+          groceryOrder = groceryOrder.filter((id) => remainingIds.has(id));
+          saveState();
+          try {
+            localStorage.setItem(ORDER_STORAGE_KEY, JSON.stringify(groceryOrder));
+          } catch (e) {
+            console.warn('Failed to save grocery order:', e);
+          }
+          renderSection();
+        });
+      }
+
       renderAllSections();
     </script>
   {{ else }}
